@@ -6,7 +6,7 @@
      layer.addEventListener('modalconfirm', () => { … erase the activity … });
 
    While open: everything else in the same container is inert, so focus and
-   screen readers stay in the modal; focus starts on the [autofocus] button
+   screen readers stay in the modal; focus starts on the [data-modal-initial] button
    (Cancel). Esc, the backdrop or [data-modal-close] cancels; [data-modal-confirm]
    fires "modalconfirm". On close, focus returns to the opener.
    ========================================================================== */
@@ -22,7 +22,10 @@ HH.modal = function (layer) {
     opener = from || document.activeElement;
     layer.classList.add('is-open');
     others().forEach((el) => { el.inert = true; });
-    const first = dialog.querySelector('[autofocus]') || dialog.querySelector('button');
+    // data-modal-initial marks the button that gets focus when it opens (the safe
+    // choice). Not autofocus: browsers act on that at page load, which made the
+    // design system page jump to its always-open example.
+    const first = dialog.querySelector('[data-modal-initial]') || dialog.querySelector('button');
     requestAnimationFrame(() => first.focus());
     document.addEventListener('keydown', onKey);
   }
