@@ -1,0 +1,81 @@
+/* ==========================================================================
+   pausedHeader (Figma: pausedHeader). Built from Brett's screenshot
+   (2026-11-26), no Figma read. Top of the paused / stopped recording screen:
+   a signal-yellow band with "Stopped" and the paused time.
+
+     <header class="paused-header">
+       <p class="paused-header__label">Stopped</p>
+       <p class="paused-header__time">12:34</p>
+     </header>
+
+   Figma → code: full width × 239 hugging; vertical, gap 8; padding 60 top,
+   8 sides, 0 bottom; fill func/signal/contrast (yellow/300).
+   60 + 48 ("Stopped", 32/48) + 8 + 123 (time, 82px, 1.5 line) = 239.
+   No fake status bar: Figma's 60px top padding holds the 9:41 bar; code keeps
+   that space (--status-bar-space + 16), like homeHeader.
+
+   Entrance (Figma record3 → record4): add .paused-header--enter when the
+   recording stops. The yellow slides down from the top of the screen, then
+   "Stopped" follows shortly after and eases the time down into place.
+   Timings are an estimate (300ms slide; label after 200ms), to confirm.
+   Reduced motion: no movement, just a quick fade.
+   ========================================================================== */
+.paused-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: calc(var(--status-bar-space) + var(--space-16)) var(--space-8) 0; /* Figma: 60 */
+  position: relative;
+  isolation: isolate;
+  background: var(--func-signal-contrast);
+  color: var(--components-paused-header-text); /* grey/900 in both modes */
+  text-align: center;
+}
+.paused-header__label {
+  font-size: var(--body-large-size);  /* body/large 32/48 */
+  line-height: var(--body-large-line);
+  font-weight: var(--weight-medium);
+}
+.paused-header__time {
+  font-size: var(--number-large-size); /* special case: numbers, 82px Semibold */
+  line-height: 1.5;                    /* Figma: 123px */
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- entrance ---------------------------------------------------------------
+   The yellow is drawn by ::before so it can slide without moving the text. */
+.paused-header--enter {
+  background: transparent;
+}
+.paused-header--enter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--func-signal-contrast);
+  animation: paused-header-slide var(--duration-overlay) var(--ease-overlay) both;
+}
+.paused-header--enter .paused-header__label {
+  animation: paused-header-label 300ms ease-out 200ms both;
+}
+
+@keyframes paused-header-slide {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+/* the label grows in from nothing, which eases the time down below it */
+@keyframes paused-header-label {
+  from { opacity: 0; margin-top: calc(-1 * (var(--body-large-line) + var(--space-8))); }
+  to   { opacity: 1; margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paused-header--enter::before { animation: paused-header-fade 150ms linear both; }
+  .paused-header--enter .paused-header__label { animation: paused-header-fade 150ms linear both; }
+}
+@keyframes paused-header-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

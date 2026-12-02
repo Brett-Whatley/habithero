@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Icon (Figma: Foundations → icons, icon/16/* and icon/24/*)
+   Drawn with a CSS mask so the icon takes the colour of the text around it
+   (currentColor), like recolouring an icon instance in Figma.
+
+   Class names are the Figma icon names. The size class picks the file:
+     <span class="icon icon-bell" aria-hidden="true"></span>          24px
+     <span class="icon icon-16 icon-check" aria-hidden="true"></span> 16px
+   Exported from Figma 2026-11-25. chevronUp/Left/Right share one shape in Figma
+   (rotated there); the rotation is baked into those three files.
+   ========================================================================== */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+.icon-16 { width: 16px; height: 16px; }
+.icon-20 { width: 20px; height: 20px; }
+
+/* 24px (default) */
+.icon-add          { --icon: url("../../assets/icons/24/add.svg"); }
+.icon-alert        { --icon: url("../../assets/icons/24/alert.svg"); }
+.icon-bell         { --icon: url("../../assets/icons/24/bell.svg"); }
+.icon-calendar     { --icon: url("../../assets/icons/24/calendar.svg"); }
+.icon-cancel       { --icon: url("../../assets/icons/24/cancel.svg"); }
+.icon-check        { --icon: url("../../assets/icons/24/check.svg"); }
+.icon-chevronDown  { --icon: url("../../assets/icons/24/chevronDown.svg"); }
+.icon-chevronLeft  { --icon: url("../../assets/icons/24/chevronLeft.svg"); }
+.icon-chevronRight { --icon: url("../../assets/icons/24/chevronRight.svg"); }
+.icon-chevronUp    { --icon: url("../../assets/icons/24/chevronUp.svg"); }
+.icon-clock        { --icon: url("../../assets/icons/24/clock.svg"); }
+.icon-drag         { --icon: url("../../assets/icons/24/drag.svg"); }
+.icon-edit         { --icon: url("../../assets/icons/24/edit.svg"); }
+.icon-feet         { --icon: url("../../assets/icons/24/feet.svg"); }
+.icon-fire         { --icon: url("../../assets/icons/24/fire.svg"); }
+.icon-flag         { --icon: url("../../assets/icons/24/flag.svg"); }
+.icon-heartbeat    { --icon: url("../../assets/icons/24/heartbeat.svg"); }
+.icon-hide         { --icon: url("../../assets/icons/24/hide.svg"); }
+.icon-home         { --icon: url("../../assets/icons/24/home.svg"); }
+.icon-journal      { --icon: url("../../assets/icons/24/journal.svg"); }
+.icon-pause        { --icon: url("../../assets/icons/24/pause.svg"); }
+.icon-phone        { --icon: url("../../assets/icons/24/phone.svg"); }
+.icon-pin          { --icon: url("../../assets/icons/24/pin.svg"); }
+.icon-play         { --icon: url("../../assets/icons/24/play.svg"); }
+.icon-pauseFilled  { --icon: url("../../assets/icons/24/pauseFilled.svg"); } /* code only: Pause button (Figma fills it) */
+.icon-playFilled   { --icon: url("../../assets/icons/24/playFilled.svg"); } /* code only: Start button (Figma fills it) */
+.icon-profile      { --icon: url("../../assets/icons/24/profile.svg"); }
+.icon-pulse        { --icon: url("../../assets/icons/24/pulse.svg"); }
+.icon-sort         { --icon: url("../../assets/icons/24/sort.svg"); }
+.icon-tag          { --icon: url("../../assets/icons/24/tag.svg"); }
+.icon-trash        { --icon: url("../../assets/icons/24/trash.svg"); }
+.icon-trophy       { --icon: url("../../assets/icons/24/trophy.svg"); }
+.icon-visible      { --icon: url("../../assets/icons/24/visible.svg"); }
+.icon-watch        { --icon: url("../../assets/icons/24/watch.svg"); }
+
+/* 16px */
+.icon-16.icon-add          { --icon: url("../../assets/icons/16/add.svg"); }
+.icon-16.icon-alert        { --icon: url("../../assets/icons/16/alert.svg"); }
+.icon-16.icon-bell         { --icon: url("../../assets/icons/16/bell.svg"); }
+.icon-16.icon-calendar     { --icon: url("../../assets/icons/16/calendar.svg"); }
+.icon-16.icon-cancel       { --icon: url("../../assets/icons/16/cancel.svg"); }
+.icon-16.icon-check        { --icon: url("../../assets/icons/16/check.svg"); }
+.icon-16.icon-chevronDown  { --icon: url("../../assets/icons/16/chevronDown.svg"); }
+.icon-16.icon-chevronLeft  { --icon: url("../../assets/icons/16/chevronLeft.svg"); }
+.icon-16.icon-chevronRight { --icon: url("../../assets/icons/16/chevronRight.svg"); }
+.icon-16.icon-chevronUp    { --icon: url("../../assets/icons/16/chevronUp.svg"); }
+.icon-16.icon-clock        { --icon: url("../../assets/icons/16/clock.svg"); }
+.icon-16.icon-drag         { --icon: url("../../assets/icons/16/drag.svg"); }
+.icon-16.icon-edit         { --icon: url("../../assets/icons/16/edit.svg"); }
+.icon-16.icon-feet         { --icon: url("../../assets/icons/16/feet.svg"); }
+.icon-16.icon-fire         { --icon: url("../../assets/icons/16/fire.svg"); }
+.icon-16.icon-flag         { --icon: url("../../assets/icons/16/flag.svg"); }
+.icon-16.icon-heartbeat    { --icon: url("../../assets/icons/16/heartbeat.svg"); }
+.icon-16.icon-hide         { --icon: url("../../assets/icons/16/hide.svg"); }
+.icon-16.icon-home         { --icon: url("../../assets/icons/16/home.svg"); }
+.icon-16.icon-journal      { --icon: url("../../assets/icons/16/journal.svg"); }
+.icon-16.icon-pause        { --icon: url("../../assets/icons/16/pause.svg"); }
+.icon-16.icon-phone        { --icon: url("../../assets/icons/16/phone.svg"); }
+.icon-16.icon-pin          { --icon: url("../../assets/icons/16/pin.svg"); }
+.icon-16.icon-play         { --icon: url("../../assets/icons/16/play.svg"); }
+.icon-16.icon-profile      { --icon: url("../../assets/icons/16/profile.svg"); }
+.icon-16.icon-pulse        { --icon: url("../../assets/icons/16/pulse.svg"); }
+.icon-16.icon-sort         { --icon: url("../../assets/icons/16/sort.svg"); }
+.icon-16.icon-tag          { --icon: url("../../assets/icons/16/tag.svg"); }
+.icon-16.icon-trash        { --icon: url("../../assets/icons/16/trash.svg"); }
+.icon-16.icon-trophy       { --icon: url("../../assets/icons/16/trophy.svg"); }
+.icon-16.icon-visible      { --icon: url("../../assets/icons/16/visible.svg"); }
+.icon-16.icon-watch        { --icon: url("../../assets/icons/16/watch.svg"); }
+
+/* 20px: stat-ring icons. Figma uses icon/16 instances scaled to 19×20 inside
+   dailyRings; these are the earlier exports at that size. */
+.icon-20.icon-feet      { --icon: url("../../assets/icons/20/feet.svg"); }
+.icon-20.icon-pin       { --icon: url("../../assets/icons/20/pin.svg"); }
+.icon-20.icon-heartbeat { --icon: url("../../assets/icons/20/heartbeat.svg"); }
+.icon-20.icon-fire      { --icon: url("../../assets/icons/20/fire.svg"); }

@@ -1,0 +1,34 @@
+/* ==========================================================================
+   navigationBar (Figma: home; Activity variant not built yet)
+   Holds four tab items and the raised add button (see add.css).
+   ========================================================================== */
+.tab-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface-primary);
+  border-radius: var(--radius-12) var(--radius-12) 0 0;
+  box-shadow: var(--elevation-up-4); /* bottom bar: shadow casts upward */
+}
+.tab-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 76px;
+  height: 64px;
+  color: var(--text-primary);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-medium); /* caption 2 */
+}
+.tab-bar__item[aria-current="page"] { color: var(--text-brand); }
+.tab-bar__add {
+  display: flex;
+  justify-content: center;
+  width: 76px;
+}
+.tab-bar__add .fab { margin-top: -24px; } /* sits raised above the bar, as in Figma */

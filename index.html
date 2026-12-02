@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HabitHero — progress tracking prototype</title>
+  <meta name="description" content="Interactive prototype of the HabitHero progress-tracking flow, built from the HabitHero design system.">
+  <link rel="icon" href="assets/Logo.svg" type="image/svg+xml">
+
+  <!-- Theme before anything paints: ?theme=dark in the address, else the last
+       choice. The whole page switches, like the design system site. -->
+  <script>
+    document.documentElement.dataset.theme =
+      new URLSearchParams(location.search).get('theme') || localStorage.getItem('hh-prototype-theme') || 'light';
+  </script>
+
+  <!-- Fallback fonts: Jost for Futura, Inter for SF Pro (only downloaded on devices without them) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500..600&family=Jost:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/site-nav.css">
+  <link rel="stylesheet" href="css/theme-switch.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+
+  <!-- Outside the app: switch between the two views of the case study, and
+       the light/dark switch (same as the design system's top bar) -->
+  <div class="shell-top">
+    <nav class="site-nav" aria-label="HabitHero case study">
+      <a class="site-nav__tab" href="index.html" aria-current="page">Prototype</a>
+      <a class="site-nav__tab" href="design-system/index.html">Design system</a>
+    </nav>
+    <button type="button" class="theme-switch" data-action="toggle-theme" aria-pressed="false">
+      <span class="theme-switch__track" aria-hidden="true"></span>
+      Dark mode
+    </button>
+  </div>
+
+  <main class="phone" id="app">
+
+    <!-- ================================================================
+         1. Homepage (Figma: homepage)
+         ================================================================ -->
+    <section class="screen screen--home" data-screen="home" aria-labelledby="home-title">
+
+      <header class="home-header">
+        <div class="home-header__row">
+          <img class="home-header__logo" src="assets/Logo.svg" width="40" height="40" alt="">
+          <h1 class="home-header__title heading-1" id="home-title" tabindex="-1">HabitHero</h1>
+          <button type="button" class="icon-button" aria-label="Notifications">
+            <span class="icon icon-bell" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-content">
+
+        <section class="home-points" aria-labelledby="points-title">
+          <div class="ring" data-ring="points" role="img"></div>
+          <h2 class="home-points__title heading-3" id="points-title">Habit Points</h2>
+        </section>
+
+        <section class="home-week" aria-labelledby="week-title">
+          <h2 class="home-week__title heading-4" id="week-title">This week</h2>
+          <ol class="week-days" data-week-days></ol>
+        </section>
+
+        <section class="home-today" aria-labelledby="today-title">
+          <h2 class="home-today__title heading-4" id="today-title">Today: <span data-today></span></h2>
+          <ul class="stat-grid">
+            <li class="stat-card">
+              <div class="stat-card__header">
+                <h3 class="stat-card__title">Steps</h3>
+                <span class="icon icon-drag" aria-hidden="true"></span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__value">10,000</p>
+                <div class="ring" data-ring="stat" data-icon="feet"></div>
+              </div>
+            </li>
+            <li class="stat-card">
+              <div class="stat-card__header">
+                <h3 class="stat-card__title">Distance</h3>
+                <span class="icon icon-drag" aria-hidden="true"></span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__value">12.3km</p>
+                <div class="ring" data-ring="stat" data-icon="pin"></div>
+              </div>
+            </li>
+            <li class="stat-card">
+              <div class="stat-card__header">
+                <h3 class="stat-card__title">Active Zone</h3>
+                <span class="icon icon-drag" aria-hidden="true"></span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__value">23mins</p>
+                <div class="ring" data-ring="stat" data-icon="heartbeat"></div>
+              </div>
+            </li>
+            <li class="stat-card">
+              <div class="stat-card__header">
+                <h3 class="stat-card__title">Calories</h3>
+                <span class="icon icon-drag" aria-hidden="true"></span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__value">3123cal</p>
+                <div class="ring" data-ring="stat" data-icon="fire"></div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <nav class="tab-bar" aria-label="Main">
+        <button type="button" class="tab-bar__item" aria-current="page">
+          <span class="icon icon-home" aria-hidden="true"></span>Home
+        </button>
+        <button type="button" class="tab-bar__item">
+          <span class="icon icon-pulse" aria-hidden="true"></span>Activity
+        </button>
+        <div class="tab-bar__add">
+          <button type="button" class="fab fab--primary" data-action="open-log" aria-label="Log an activity"
+                  aria-haspopup="dialog" aria-controls="log-sheet">
+            <span class="icon icon-add" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button type="button" class="tab-bar__item">
+          <span class="icon icon-trophy" aria-hidden="true"></span>Rewards
+        </button>
+        <button type="button" class="tab-bar__item">
+          <span class="icon icon-profile" aria-hidden="true"></span>Profile
+        </button>
+      </nav>
+    </section>
+
+    <!-- ================================================================
+         3. Record setup (Figma: record1)
+         ================================================================ -->
+    <section class="screen screen--record-setup" data-screen="record-setup" aria-labelledby="record-setup-title" hidden>
+      <header class="header">
+        <button type="button" class="icon-button" data-action="back-home" aria-label="Back">
+          <span class="icon icon-chevronLeft" aria-hidden="true"></span>
+        </button>
+        <h1 class="header__title heading-1" id="record-setup-title" tabindex="-1">Record</h1>
+      </header>
+
+      <div class="record-setup">
+        <div class="record-setup__choose">
+          <div class="activity-selection" data-activity-selection data-value="run"></div>
+          <button type="button" class="button button--secondary record-setup__sync" data-action="open-sync"
+                  aria-haspopup="dialog">
+            Sync Device <span class="icon icon-16 icon-watch" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="live-stats live-stats--setup">
+          <p class="live-stats__metric"><span class="visually-hidden">Time </span><span class="live-stats__value">00:00</span></p>
+          <p class="live-stats__row">
+            <span class="live-stats__value">0.00km<span class="visually-hidden"> distance</span></span>
+            <span class="live-stats__value">00’00”<span class="visually-hidden"> pace per km</span></span>
+          </p>
+        </div>
+
+        <button type="button" class="button button--brand record-setup__start" data-action="start-recording">
+          Start <span class="icon icon-playFilled" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. Recording (Figma: record2)
+         ================================================================ -->
+    <section class="screen screen--recording" data-screen="recording" aria-labelledby="recording-title" hidden>
+      <h1 class="visually-hidden" id="recording-title" tabindex="-1">Recording</h1>
+      <div class="recording">
+        <div class="live-stats" role="timer" aria-label="Workout so far">
+          <p class="live-stats__metric"><span class="visually-hidden">Time </span>
+            <span class="live-stats__value" data-stat="time">00:00</span></p>
+          <p class="live-stats__metric"><span class="live-stats__value" data-stat="distance">0.00</span>
+            <span class="live-stats__label">Distance (km)</span></p>
+          <p class="live-stats__metric"><span class="live-stats__value" data-stat="pace">0’00”</span>
+            <span class="live-stats__label">Pace (/km)</span></p>
+        </div>
+        <button type="button" class="button button--brand recording__pause" data-action="pause-recording">
+          Pause <span class="icon icon-pauseFilled" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. Stopped (Figma: record3 → record4)
+         ================================================================ -->
+    <section class="screen screen--stopped" data-screen="stopped" aria-labelledby="stopped-title" hidden>
+      <header class="paused-header" data-paused-header>
+        <h1 class="paused-header__label" id="stopped-title" tabindex="-1">Stopped</h1>
+        <p class="paused-header__time"><span class="visually-hidden">Time </span><span data-stopped="time">00:00</span></p>
+      </header>
+      <div class="stopped">
+        <div class="live-stats">
+          <p class="live-stats__metric"><span class="live-stats__value" data-stopped="distance">0.00</span>
+            <span class="live-stats__label">Distance (km)</span></p>
+          <p class="live-stats__metric"><span class="live-stats__value" data-stopped="pace">0’00”</span>
+            <span class="live-stats__label">Pace (/km)</span></p>
+        </div>
+        <div class="stopped__actions">
+          <button type="button" class="button button--secondary" data-action="resume-recording">
+            Resume <span class="icon icon-playFilled" aria-hidden="true"></span></button>
+          <button type="button" class="button button--brand" data-action="finish-recording">
+            Finish <span class="icon icon-flag" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. Log details (Figma: logActivity / completedActivity)
+         ================================================================ -->
+    <section class="screen screen--log-details" data-screen="log-details" aria-labelledby="log-details-title" hidden>
+      <header class="header">
+        <button type="button" class="icon-button" data-action="log-back" aria-label="Back">
+          <span class="icon icon-chevronLeft" aria-hidden="true"></span>
+        </button>
+        <h1 class="header__title heading-1" id="log-details-title" tabindex="-1">Activity</h1>
+      </header>
+
+      <form class="log-details" data-log-form novalidate>
+        <fieldset class="activity-select" data-activity-select data-value="run"></fieldset>
+
+        <div class="log-details__stats">
+            <label class="activity-stat activity-stat--input">
+              <span class="icon icon-calendar" aria-hidden="true"></span>
+              <input class="activity-stat__input" data-field="date" placeholder="Date" aria-label="Date" autocomplete="off">
+              <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+            </label>
+            <label class="activity-stat activity-stat--input">
+              <span class="icon icon-pin" aria-hidden="true"></span>
+              <input class="activity-stat__input" data-field="distance" placeholder="Distance" aria-label="Distance" autocomplete="off" inputmode="decimal">
+              <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+            </label>
+            <label class="activity-stat activity-stat--input">
+              <span class="icon icon-clock" aria-hidden="true"></span>
+              <input class="activity-stat__input" data-field="time" placeholder="Time" aria-label="Time" autocomplete="off">
+              <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+            </label>
+            <label class="activity-stat activity-stat--input">
+              <span class="icon icon-heartbeat" aria-hidden="true"></span>
+              <input class="activity-stat__input" data-field="active-zone-mins" placeholder="Active zone mins" aria-label="Active zone mins" autocomplete="off" inputmode="numeric">
+              <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+            </label>
+            <label class="activity-stat activity-stat--input">
+              <span class="icon icon-fire" aria-hidden="true"></span>
+              <input class="activity-stat__input" data-field="calories" placeholder="Calories" aria-label="Calories" autocomplete="off" inputmode="numeric">
+              <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+            </label>
+            <div class="activity-journal">
+              <button type="button" class="activity-stat" data-action="open-journal">
+                <span class="icon icon-journal" aria-hidden="true"></span>
+                <span class="activity-stat__text">Journal (optional)</span>
+                <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+              </button>
+              <p class="activity-journal__preview" data-journal-preview data-placeholder="How did it go?"></p>
+              <div class="activity-journal__tags" data-journal-tags></div>
+            </div>
+        </div>
+
+        <div class="slider-card">
+          <label class="slider-card__title heading-4" for="log-effort">Effort</label>
+          <div class="slider-card__scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          <input type="range" id="log-effort" class="slider" min="0" max="2" step="1" value="0" data-field="effort" data-slider>
+        </div>
+        <div class="slider-card">
+          <label class="slider-card__title heading-4" for="log-feel">Feel</label>
+          <div class="slider-card__scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          <input type="range" id="log-feel" class="slider" min="0" max="2" step="1" value="0" data-field="feel" data-slider>
+        </div>
+
+        <button type="button" class="button button--discard button--outlined" data-action="discard-log">Discard</button>
+        <button type="submit" class="button button--brand" data-action="add-log">Add</button>
+      </form>
+    </section>
+
+    <!-- ================================================================
+         7. Journal (Figma: journal)
+         ================================================================ -->
+    <section class="screen screen--journal" data-screen="journal" aria-labelledby="journal-title" hidden>
+      <header class="header">
+        <button type="button" class="icon-button" data-action="journal-back" aria-label="Back">
+          <span class="icon icon-chevronLeft" aria-hidden="true"></span>
+        </button>
+        <h1 class="header__title heading-1" id="journal-title" tabindex="-1">Journal</h1>
+      </header>
+
+      <form class="journal" data-journal-form novalidate>
+        <textarea class="journal__text" data-journal-text placeholder="How did it go?" aria-label="How did it go?"></textarea>
+        <div class="journal__groups" data-journal-groups></div>
+        <button type="submit" class="button button--brand">Add</button>
+      </form>
+    </section>
+
+    <!-- ================================================================
+         8. Confirmation (Figma: confirmation1 → 2 → Final)
+         ================================================================ -->
+    <section class="screen screen--confirmation" data-screen="confirmation" hidden>
+      <div class="confirmation" data-confirmation></div>
+    </section>
+
+    <!-- ================================================================
+         2. Log process overlay (Figma: logProcess)
+         ================================================================ -->
+    <div class="sheet-layer" data-sheet>
+      <div class="sheet-backdrop" data-action="close-log"></div>
+      <div class="sheet" id="log-sheet" role="dialog" aria-modal="true" aria-labelledby="log-record-title">
+
+        <div class="log-record">
+          <div class="log-record__header">
+            <h2 class="heading-3 log-title" id="log-record-title">Record</h2>
+            <button type="button" class="icon-button" data-action="close-log" aria-label="Close">
+              <span class="icon icon-cancel" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button type="button" class="button button--brand" data-action="start-record">
+            Start <span class="icon icon-playFilled" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="log-manual">
+          <div>
+            <h2 class="heading-3 log-title">Log</h2>
+            <p class="caption-2 log-subtitle">Recent</p>
+          </div>
+          <ul class="log-recent">
+            <li><button type="button" class="activity-row" data-action="log-activity" data-activity="run">
+              <span class="illustration illustration-run" aria-hidden="true"></span>Run</button></li>
+            <li><button type="button" class="activity-row" data-action="log-activity" data-activity="swim">
+              <span class="illustration illustration-swim" aria-hidden="true"></span>Swim</button></li>
+            <li><button type="button" class="activity-row" data-action="log-activity" data-activity="cycle">
+              <span class="illustration illustration-cycle" aria-hidden="true"></span>Cycle</button></li>
+          </ul>
+          <button type="button" class="button button--secondary" data-action="more-activities">More</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sync device sheet (Figma: sync › syncDevice, syncConnected), opened from record setup -->
+    <div class="sheet-layer" data-sync>
+      <div class="sheet-backdrop" data-sync-close></div>
+      <div class="sheet sync-sheet" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+        <div class="sync-sheet__view" data-sync-view="devices">
+          <div class="sync-sheet__bar"><button type="button" class="sync-sheet__done" data-sync-close>Done</button></div>
+          <h2 class="sync-sheet__title heading-3" id="sync-title" tabindex="-1">Sync device</h2>
+          <button type="button" class="sync-card sync-card--action" data-sync-connect="apple-watch">
+            <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status" data-sync-status>Sync</span></span>
+            <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span></span>
+          </button>
+          <div class="sync-card">
+            <span class="sync-card__text"><span class="sync-card__name">iPhone 14</span><span class="sync-card__status">Synced today, 09:00</span></span>
+            <span class="sync-card__side"><span class="icon icon-phone sync-card__icon" aria-hidden="true"></span></span>
+          </div>
+        </div>
+        <div class="sync-sheet__view" data-sync-view="connected" hidden>
+          <div class="sync-sheet__bar">
+            <button type="button" class="icon-button" aria-label="Back" data-sync-back><span class="icon icon-chevronLeft" aria-hidden="true"></span></button>
+            <button type="button" class="sync-sheet__done" data-sync-close>Done</button>
+          </div>
+          <h2 class="sync-sheet__title heading-3" id="sync-connected-title" tabindex="-1">Connected to</h2>
+          <div class="sync-card">
+            <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status" data-sync-status>Synced today, 09:00</span></span>
+            <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span><span class="sync-card__battery"><span class="visually-hidden">Battery </span>100%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discard warning (Figma: modals / discardWarning), opened from log details -->
+    <div class="modal-layer" data-modal="discard">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-text">
+        <span class="modal__icon icon icon-alert" aria-hidden="true"></span>
+        <h2 class="modal__title" id="discard-title">Are you sure?</h2>
+        <p class="modal__text" id="discard-text">Discarding this activity will erase it permanently</p>
+        <div class="modal__actions">
+          <button type="button" class="button button--brand" data-modal-close autofocus>Cancel</button>
+          <button type="button" class="button button--discard" data-modal-confirm>Discard</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Outside the app -->
+  <div class="shell-controls">
+    <button type="button" data-action="reset-demo">Reset demo</button>
+  </div>
+
+  <script src="js/site-nav.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/progress-ring.js"></script>
+  <script src="js/components/exercise-days.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/components/activity-selection.js"></script>
+  <script src="js/components/sync-device.js"></script>
+  <script src="js/components/activity-select.js"></script>
+  <script src="js/components/slider.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/components/confirmation.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/overlay.js"></script>
+  <script src="js/record.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>

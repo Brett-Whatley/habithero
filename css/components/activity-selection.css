@@ -1,0 +1,80 @@
+/* ==========================================================================
+   activitySelection (Figma: activitySelection — collapsed, expanded;
+   read 2026-11-25). "Dropdown selector, tap to reveal exercise list."
+
+   A button shows the chosen activity; pressing it opens a scrolling list of
+   the other activities (activity chips). Picking one closes the list.
+   Behaviour: js/components/activity-selection.js.
+
+   Figma → code:
+   - trigger 225 × 38 → 224 × 40 (4px grid); ::before gives a 44px tap area
+   - radius 10 (raw value) → radius-12
+   - label is 20px SF Pro Semibold (not a text style)
+   - list floats over the screen below the trigger (Figma's frame just grows)
+   ========================================================================== */
+.activity-selection {
+  position: relative;
+  width: 224px;
+}
+
+/* trigger (Figma: "Selected activity") */
+.activity-selection__trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  height: 40px;
+  padding: var(--space-4) var(--space-16);
+  background: var(--surface-primary);
+  border: 2px solid var(--border-brand);
+  border-radius: var(--radius-12);
+  box-shadow: var(--elevation-4);
+  color: var(--text-contrast);
+}
+.activity-selection__trigger::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0; /* 44px tap area */
+}
+.activity-selection__value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line);
+  font-weight: var(--weight-semibold); /* Figma: 20px Semibold, not a text style */
+}
+.activity-selection__trigger > .icon { color: var(--icon-contrast); }
+
+/* list (Figma: "Dropdown list") */
+.activity-selection__list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + var(--space-16));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 408px; /* Figma: 409 */
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-background);
+  border-radius: var(--radius-12);
+}
+.activity-selection__list[hidden] { display: none; }
+
+/* list items: activity chips as isSelected = false (1px border in the label
+   colour), left aligned, with a softer label colour. The thinner border sets them apart from the
+   2px trigger showing the chosen activity (Brett, 2026-11-26). */
+.activity-selection__list .activity-row {
+  justify-content: flex-start;
+  flex-shrink: 0;
+  color: var(--components-activity-list); /* grey/700 light, grey/100 dark */
+}
+.activity-selection__list .activity-row:active {
+  color: var(--components-button-secondary-pressed-content); /* keep the pressed look */
+}

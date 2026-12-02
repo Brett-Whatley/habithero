@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Base — reset, text styles, focus, motion. Shared by the prototype
+   and the design system site.
+   Uses tokens from tokens.css only.
+   ========================================================================== */
+
+/* ---- Reset ------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+img,
+svg { display: block; max-width: 100%; }
+
+button,
+input,
+textarea,
+select { font: inherit; color: inherit; }
+
+button { background: none; border: 0; cursor: pointer; }
+
+ul,
+ol { list-style: none; }
+
+/* ---- Page ----------------------------------------------------------------
+   The phone frame and screens live in shell.css (prototype only).
+   ------------------------------------------------------------------------ */
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  background: var(--surface-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Text styles (mirror Figma text styles) ---------------------------- */
+.heading-1, .heading-2, .heading-3, .heading-4 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  color: var(--text-contrast);
+}
+.heading-1 { font-size: var(--heading-1-size); line-height: var(--heading-1-line); }
+.heading-2 { font-size: var(--heading-2-size); line-height: var(--heading-2-line); }
+.heading-3 { font-size: var(--heading-3-size); line-height: var(--heading-3-line); }
+.heading-4 { font-size: var(--heading-4-size); line-height: var(--heading-4-line); }
+
+.body-large  { font-size: var(--body-large-size);  line-height: var(--body-large-line);  font-weight: var(--weight-medium); }
+.body-medium { font-size: var(--body-medium-size); line-height: var(--body-medium-line); font-weight: var(--weight-medium); }
+.body-base   { font-size: var(--body-base-size);   line-height: var(--body-base-line);   font-weight: var(--weight-medium); }
+
+.caption-1 { font-size: var(--caption-size); line-height: var(--caption-line); font-weight: var(--weight-semibold); }
+.caption-2 { font-size: var(--caption-size); line-height: var(--caption-line); font-weight: var(--weight-medium); }
+
+/* special case: numbers (timer, stats) */
+.number-large,
+.number-small {
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums; /* digits don't jump while the timer runs */
+  line-height: 1.2;
+}
+.number-large { font-size: var(--number-large-size); }
+.number-small { font-size: var(--number-small-size); }
+
+/* ---- Focus -------------------------------------------------------------
+   Keyboard focus only (not on tap/click). Not defined in Figma.
+   ------------------------------------------------------------------------ */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Headings receive focus only so screen readers start at the top of a new
+   screen; they aren't interactive, so no ring. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---- Utilities --------------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Reduced motion ----------------------------------------------------
+   Components opt in to their own reduced-motion fallbacks (e.g. the overlay
+   fades instead of sliding). This is the safety net for everything else.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

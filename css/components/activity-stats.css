@@ -1,0 +1,135 @@
+/* ==========================================================================
+   activityStats (Figma: activityStats — Property 1 = metrics, Journal)
+   "Input fields for activity statistics like time, distance, and journal."
+   Built from Brett's screenshot (2026-11-26), no Figma read.
+
+   metrics: one row of the log details form (Date, Distance, Time…).
+   A button: tapping it edits that value.
+
+     <button type="button" class="activity-stat">
+       <span class="icon icon-calendar" aria-hidden="true"></span>
+       <span class="activity-stat__text">Sun 9th 9:00</span>
+       <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+     </button>
+
+   Journal: a preview of the journal, not a place to type (Brett, 2026-11-26:
+   typing here would hide the tags). Tapping anywhere on the card opens the
+   journal screen; for keyboard and screen readers the header is the button.
+   The preview shows the journal text (caption/2, text/primary) or, when
+   empty, "How did it go?" in the lighter components/placeholder; the chosen
+   tags sit below.
+
+   Figma → code: rows 278 × 56 → full width × 56 min; radius 20; padding 16;
+   Journal 370 × 182 → full width, height hugs content. Confirmed by Brett:
+   icon–text gap 12, journal stack gaps 12, preview 72 tall with radius 12,
+   row and journal radius 20. Preview is raw #FFFFFF in Figma → surface/background.
+   ========================================================================== */
+
+/* ---- metrics ------------------------------------------------------------ */
+.activity-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12); /* icon–text gap 12 (Brett) */
+  width: 100%;
+  min-height: 56px; /* 16 + 24 (body/base line) + 16 = 56, as in Figma */
+  padding: var(--space-16);
+  background: var(--surface-primary);
+  border-radius: var(--radius-20);
+  color: var(--icon-primary);
+  text-align: left;
+}
+.activity-stat__text {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: var(--body-base-size);   /* body/base (Brett, 2026-11-26) */
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.activity-stat:active { background: var(--components-button-secondary-pressed); }
+
+/* ---- metrics, input variant (code only, 2026-11-26) -----------------------
+   Brett: on the manual path the rows are text boxes you type into; on the
+   record path they come filled with the recording's values (still editable).
+   The row is a <label>, so tapping anywhere on it focuses the box. The
+   placeholder ("Distance") is the visible label; aria-label names the box.
+     <label class="activity-stat activity-stat--input">
+       <span class="icon icon-pin" aria-hidden="true"></span>
+       <input class="activity-stat__input" placeholder="Distance" aria-label="Distance">
+       <span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span>
+     </label> */
+.activity-stat--input { cursor: text; }
+.activity-stat--input:active { background: var(--surface-primary); }
+.activity-stat--input:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.activity-stat__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.activity-stat__input:focus { outline: none; } /* the row shows the focus ring */
+.activity-stat__input::placeholder {
+  color: var(--components-placeholder); /* as the journal box: lighter than typed values */
+  opacity: 1;
+}
+
+/* ---- Journal ------------------------------------------------------------- */
+.activity-journal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12); /* Brett: 12 (Figma showed 23) */
+  width: 100%;
+  padding: var(--space-16);
+  background: var(--surface-primary);
+  border-radius: var(--radius-20);
+}
+/* the header row is the same as a metrics row, without its own box */
+.activity-journal .activity-stat {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+.activity-journal .activity-stat::before {
+  content: "";
+  position: absolute;
+  inset: -7px 0; /* 30 + 14 = 44px tap area */
+}
+.activity-journal { cursor: pointer; } /* the whole card opens the journal */
+.activity-journal__preview {
+  display: -webkit-box; /* show two lines of the text, then … */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: 100%;
+  height: 72px; /* Brett: 72 */
+  /* 12 + two 18px lines + 24 = 72. Clipping at the content box hides the
+     third line, which line-clamp still draws into the bottom padding. */
+  padding: var(--space-12) var(--space-12) var(--space-24);
+  overflow: clip;
+  overflow-clip-margin: content-box;
+  border: 0;
+  border-radius: var(--radius-12); /* Brett: 12 */
+  background: var(--surface-background);
+  color: var(--text-primary);
+  font-size: var(--caption-size);   /* caption/2 */
+  line-height: var(--caption-line);
+  font-weight: var(--weight-medium);
+}
+.activity-journal__preview:empty::before {
+  content: attr(data-placeholder);
+  color: var(--components-placeholder); /* lighter than the journal text */
+}
+.activity-journal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.activity-journal__tags:empty { display: none; }

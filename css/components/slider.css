@@ -1,0 +1,84 @@
+/* ==========================================================================
+   slider (Figma: slider — state = empty, moderate, full)
+   "Slider with an actionable drag to choose between three variant states."
+   Built from Brett's screenshot (2026-11-26), no Figma read.
+
+   A native range input snapped to 3 steps (0 / 1 / 2), so drag, tap,
+   arrow keys and screen readers all work. js/components/slider.js keeps
+   --p (0–1) up to date for the blue fill and sets the spoken value.
+
+     <input type="range" class="slider" min="0" max="2" step="1" value="1"
+            aria-label="Effort" data-slider>
+
+   Measured from the screenshot (to confirm): 245 × 32 overall; knob 20;
+   track 12; step dots 12. The input is 44px tall for the touch target;
+   it looks 32px because the track and knob are centred in it.
+   ========================================================================== */
+.slider {
+  --p: 0;              /* 0 = empty, 0.5 = moderate, 1 = full */
+  --knob: 20px;
+  --track: 12px;
+  --dot: 12px;
+  /* --slider-track: track colour; sliderCard sets it to surface/background */
+  --fill-to: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--p));
+
+  -webkit-appearance: none;
+          appearance: none;
+  display: block;
+  width: 244px; /* Figma: 245 */
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slider:focus-visible { outline: none; } /* ring is drawn on the knob */
+
+/* track: blue fill up to the knob, ice dots at the middle and end steps */
+.slider::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--components-slider-fill), var(--components-slider-fill)) 0 0 / var(--fill-to) 100% no-repeat,
+    radial-gradient(circle, var(--components-slider-step) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2)) 50% 50% / var(--dot) var(--dot) no-repeat,
+    radial-gradient(circle, var(--components-slider-step) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2)) 100% 50% / var(--dot) var(--dot) no-repeat,
+    var(--slider-track, var(--surface-primary));
+}
+.slider::-moz-range-track {
+  height: var(--track);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--components-slider-fill), var(--components-slider-fill)) 0 0 / var(--fill-to) 100% no-repeat,
+    radial-gradient(circle, var(--components-slider-step) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2)) 50% 50% / var(--dot) var(--dot) no-repeat,
+    radial-gradient(circle, var(--components-slider-step) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2)) 100% 50% / var(--dot) var(--dot) no-repeat,
+    var(--slider-track, var(--surface-primary));
+}
+
+/* knob */
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+          appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: calc((var(--track) - var(--knob)) / 2);
+  border: 1px solid var(--surface-primary); /* light ring, as in the screenshot */
+  border-radius: 50%;
+  background: var(--components-slider-fill);
+}
+.slider::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  box-sizing: border-box;
+  border: 1px solid var(--surface-primary);
+  border-radius: 50%;
+  background: var(--components-slider-fill);
+}
+
+/* keyboard focus: the usual focus ring, around the knob */
+.slider:focus-visible::-webkit-slider-thumb {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.slider:focus-visible::-moz-range-thumb {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}

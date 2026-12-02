@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Design system site — the documentation page's own layout.
+   Not part of the HabitHero components. It uses semantic tokens so the whole
+   page follows the light/dark switch. Primitives appear only in swatches and
+   on two status badges, which keep dark text on a light fill in both modes.
+   ========================================================================== */
+
+:root { --ds-line: color-mix(in srgb, var(--text-primary) 18%, transparent); }
+[data-theme="dark"] { --ds-line: color-mix(in srgb, var(--text-primary) 22%, transparent); }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { min-height: 100vh; }
+
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+
+/* ---- Top bar ----------------------------------------------------------- */
+.ds-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 64px;
+  padding: 0 var(--space-24);
+  background: var(--surface-background);
+  border-bottom: 1px solid var(--ds-line);
+}
+.ds-topbar img { width: 32px; height: 32px; }
+.ds-topbar__title { flex: 1; color: var(--text-contrast); }
+/* Prototype | Design system switch (css/site-nav.css). On narrow screens it
+   moves to its own full-width row under the logo, title and theme switch. */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 136px; } /* the top bar is two rows here */
+  .ds-topbar { flex-wrap: wrap; height: auto; padding-block: var(--space-8); row-gap: var(--space-8); }
+  .ds-topbar .site-nav { order: 3; display: flex; width: 100%; }
+  .ds-topbar .site-nav__tab { flex: 1; }
+}
+
+/* ---- Layout ------------------------------------------------------------ */
+.ds-layout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr); /* 220 menu + its 16px margins */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* The menu sits on its own surface/primary panel (Brett, 2026-12-02),
+   inset from the page edges and rounded like a sheet. Hover and the current
+   link use surface/background so they still show on the panel. */
+.ds-nav {
+  position: sticky;
+  top: calc(64px + var(--space-16));
+  align-self: start;
+  max-height: calc(100vh - 64px - var(--space-32));
+  overflow-y: auto;
+  margin: var(--space-16);
+  padding: var(--space-24) var(--space-16);
+  background: var(--surface-primary);
+  border-radius: var(--radius-32);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ds-nav a { display: block; padding: 4px 8px; border-radius: 8px; color: var(--text-primary); text-decoration: none; }
+.ds-nav a:hover { background: var(--surface-background); }
+
+/* Side nav sections (site.js "Side nav"). Section headers (h2) keep the old
+   small-caps label look; group headers (h3) read like links. Each header is a
+   button with a chevron that turns when its panel is open. */
+.ds-nav__heading { margin: 0; font: inherit; } /* h2/h3 for structure; the nav sets the size (14) */
+.ds-nav__heading--start,
+.ds-nav__heading--2 .ds-nav__toggle {
+  color: var(--text-contrast);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.ds-nav__heading--start { margin-bottom: var(--space-4); padding: 0 8px; }
+.ds-nav__section { margin-top: var(--space-8); }
+.ds-nav__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  text-align: left;
+}
+.ds-nav__toggle:hover { background: var(--surface-background); }
+.ds-nav__heading--3 .ds-nav__toggle { font-weight: var(--weight-medium); }
+.ds-nav__toggle .icon {
+  flex-shrink: 0;
+  color: var(--icon-brand);
+  transition: transform 200ms ease;
+}
+.ds-nav__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+
+/* Panels open by growing from 0 to their own height (grid rows 0fr → 1fr).
+   Closed panels are visibility: hidden, so their links leave the tab order
+   and screen readers skip them. */
+.ds-nav__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 200ms ease, visibility 0s 200ms;
+}
+.ds-nav__heading:has([aria-expanded="true"]) + .ds-nav__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 200ms ease, visibility 0s;
+}
+.ds-nav__list { min-height: 0; overflow: hidden; padding-left: var(--space-8); }
+.ds-nav__list .ds-nav__section { margin-top: 0; }
+.ds-nav a[aria-current="location"] { background: var(--surface-background); color: var(--text-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-nav__panel,
+  .ds-nav__toggle .icon { transition: none; }
+}
+
+.ds-main { padding: var(--space-32) var(--space-32) var(--space-64); min-width: 0; }
+
+@media (max-width: 860px) {
+  .ds-layout { grid-template-columns: 1fr; }
+  .ds-nav { position: static; max-height: none; }
+  .ds-main { padding: var(--space-24) var(--space-16) var(--space-64); }
+}
+
+/* ---- Sections ---------------------------------------------------------- */
+.ds-part { margin-top: var(--space-64); }
+.ds-part:first-child { margin-top: 0; }
+.ds-part > h2 { padding-bottom: var(--space-8); border-bottom: 2px solid var(--border-brand); }
+.ds-section { margin-top: var(--space-40); }
+.ds-section > h3 { color: var(--text-contrast); }
+.ds-group { margin-top: var(--space-32); color: var(--text-brand); }
+.ds-lead { max-width: 68ch; margin-top: var(--space-8); }
+
+/* Guidance under a section or component: a label column (Usage, Spec,
+   Accessibility…) beside short bullet lists. Stacks on narrow screens. */
+.ds-guide {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 68ch);
+  gap: var(--space-12) var(--space-24);
+  margin: var(--space-16) 0 var(--space-24);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ds-guide__label {
+  padding-top: 1px;
+  color: var(--text-contrast);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.ds-guide ul { display: grid; gap: var(--space-4); }
+.ds-guide code { white-space: nowrap; } /* token names never break mid-name */
+.ds-guide ul:not(.ds-legend) li { position: relative; padding-left: var(--space-16); }
+.ds-guide ul:not(.ds-legend) li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--icon-brand);
+}
+.ds-guide ul.ds-legend { gap: var(--space-8); }
+@media (max-width: 640px) {
+  .ds-guide { grid-template-columns: 1fr; gap: var(--space-4); }
+  .ds-guide__label:not(:first-child) { margin-top: var(--space-12); }
+}
+.ds-note { max-width: 68ch; margin-top: var(--space-8); font-size: 14px; line-height: 20px; }
+.ds-label { margin: var(--space-20) 0 var(--space-8); font-size: var(--caption-size); line-height: var(--caption-line); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---- Status badges ----------------------------------------------------- */
+.ds-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+/* Functional colours on purpose: their contrast pairs are the same in both modes */
+.ds-status--built   { background: var(--func-positive-background); color: var(--func-positive-border); }
+.ds-status--partial { background: var(--func-signal-background);   color: var(--grey-900); }
+.ds-status--todo    { background: var(--surface-primary);          color: var(--text-primary); border: 1px solid var(--ds-line); }
+.ds-legend li { display: flex; align-items: center; gap: var(--space-12); }
+.ds-legend .ds-status { min-width: 104px; justify-content: center; }
+
+/* ---- Component cards --------------------------------------------------- */
+.ds-component {
+  margin-top: var(--space-24);
+  padding: var(--space-24);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--radius-20);
+}
+.ds-component__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.ds-component__head h4 { color: var(--text-contrast); }
+.ds-meta { margin-top: var(--space-4); font-size: 14px; line-height: 20px; }
+.ds-meta code { color: var(--text-brand); }
+.ds-component--todo { padding: var(--space-16) var(--space-24); }
+.ds-component--todo .ds-meta { margin-top: 0; }
+
+.ds-specimens { display: flex; flex-wrap: wrap; gap: var(--space-24); margin-top: var(--space-20); }
+.ds-specimen { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; }
+.ds-specimen figcaption { font-size: var(--caption-size); line-height: var(--caption-line); }
+.ds-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: var(--space-24);
+  background: var(--surface-background);
+  border: 1px dashed var(--ds-line);
+  border-radius: var(--radius-12);
+}
+.ds-stage--w280 { width: 280px; }
+.ds-stage--phone { width: 393px; max-width: 100%; padding: 0; align-items: stretch; flex-direction: column; overflow: hidden; }
+.ds-stage--phone-pad { width: 393px; max-width: 100%; padding: var(--space-24); }
+.ds-stage--missing { width: 200px; font-size: 14px; text-align: center; }
+
+/* Bottom sheet shown in place, without its slide or backdrop */
+.ds-stage .sheet { position: relative; transform: none; opacity: 1; transition: none; }
+
+details.ds-code { margin-top: var(--space-16); }
+details.ds-code summary { cursor: pointer; font-size: 14px; min-height: 44px; display: flex; align-items: center; width: max-content; }
+details.ds-code pre {
+  overflow-x: auto;
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--surface-primary);
+  color: var(--text-contrast);
+}
+
+/* ---- Foundations ------------------------------------------------------- */
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--space-8); }
+.ds-swatch { font-size: 12px; line-height: 16px; }
+.ds-swatch i { display: block; height: 48px; margin-bottom: 4px; border-radius: 8px; border: 1px solid var(--ds-line); }
+.ds-swatch code { display: block; font-size: 11px; opacity: .8; }
+
+.ds-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.ds-table th, .ds-table td { padding: var(--space-8); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--ds-line); }
+.ds-table th { font-size: var(--caption-size); font-weight: var(--weight-semibold); color: var(--text-contrast); }
+.ds-table .chip { display: inline-flex; align-items: center; gap: 8px; }
+.ds-table .chip i { width: 32px; height: 24px; border-radius: 6px; border: 1px solid var(--ds-line); flex-shrink: 0; }
+.ds-table-wrap { overflow-x: auto; margin-top: var(--space-16); }
+.ds-pass { color: var(--func-positive-contrast); font-weight: var(--weight-semibold); }
+.ds-fail { color: var(--func-error-contrast); font-weight: var(--weight-semibold); }
+[data-theme="dark"] .ds-pass { color: var(--func-positive-background); }
+[data-theme="dark"] .ds-fail { color: var(--func-error-background); }
+.ds-sample { display: inline-block; padding: 4px 12px; border-radius: 8px; }
+
+.ds-type-row { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--ds-line); }
+.ds-type-row small { font-size: 12px; line-height: 16px; }
+.ds-type-row > span { color: var(--text-contrast); }
+
+.ds-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-24); margin-top: var(--space-16); }
+.ds-box { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-size: 12px; line-height: 16px; text-align: center; }
+.ds-space { display: block; height: 16px; background: var(--surface-brand); }
+.ds-shape { display: block; width: 96px; height: 48px; background: var(--surface-primary); }
+.ds-gradient { display: block; width: 160px; height: 96px; border-radius: var(--radius-12); background: var(--gradient); }
+
+.ds-assets { display: flex; flex-wrap: wrap; gap: var(--space-16); margin-top: var(--space-8); }
+.ds-asset { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); width: 76px; font-size: 11px; line-height: 14px; color: var(--text-contrast); }
+.ds-asset img { width: 20px; height: 20px; }
+.ds-replay { color: var(--text-brand); text-decoration: underline; min-height: 24px; }
+
+/* single-section view (?only=…) */
+.ds-only { width: 1120px; padding: var(--space-32); }
+.ds-only > .ds-component,
+.ds-only > .ds-section { margin-top: 0; }

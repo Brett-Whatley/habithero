@@ -1,0 +1,53 @@
+/* ==========================================================================
+   tag (Figma: tag — isSelected false / true)
+   "Contextual information that can be selected or deselected."
+   Built from Brett's screenshot (2026-11-26), no Figma read.
+
+   Tags toggle on and off independently, so each is a <label> around a
+   hidden checkbox: tap or Space toggles it, screen readers hear
+   "Solo, checkbox, checked", and the browser keeps the state.
+
+     <label class="tag">
+       <input type="checkbox" name="company" value="solo" class="visually-hidden">Solo
+     </label>
+
+   Figma → code: 69 × 34 hugging the label; padding 8 / 24; radius 10 (raw)
+   → radius-12. Colours follow the secondary button, not Figma's tag colours
+   (Brett, 2026-11-26): default = secondaryDefault, selected = secondaryPressed. Label is 12/18 (caption 2, to
+   confirm). ::before extends the tap area to 44px tall.
+   ========================================================================== */
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-24);
+  /* looks like button secondaryDefault (Brett, 2026-11-26) */
+  background: var(--components-button-secondary);
+  box-shadow: inset 0 0 0 1px currentColor; /* 1px border inside, in the label colour */
+  border-radius: var(--radius-12);
+  color: var(--text-brand);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0; /* 34 + 10 = 44px tap area */
+}
+
+/* isSelected = true: looks like button secondaryPressed */
+.tag:has(input:checked),
+.tag.is-selected {
+  background: var(--components-button-secondary-pressed);
+  color: var(--components-button-secondary-pressed-content);
+}
+
+.tag:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}

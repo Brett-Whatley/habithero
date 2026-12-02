@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HabitHero design system</title>
+  <meta name="description" content="The HabitHero design system in code: foundations, components and patterns, in light and dark mode.">
+  <link rel="icon" href="../assets/Logo.svg" type="image/svg+xml">
+
+  <!-- Set the saved theme before anything paints, so the page doesn't flash -->
+  <script>
+    // ?theme=dark in the address opens the site in dark mode (handy for sharing)
+    document.documentElement.dataset.theme =
+      new URLSearchParams(location.search).get('theme') || localStorage.getItem('hh-ds-theme') || 'light';
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500..600&family=Jost:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/site-nav.css">
+  <link rel="stylesheet" href="../css/theme-switch.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <header class="ds-topbar">
+    <img src="../assets/Logo.svg" alt="">
+    <p class="ds-topbar__title heading-4">HabitHero design system</p>
+    <nav class="site-nav" aria-label="HabitHero case study">
+      <a class="site-nav__tab" href="../index.html">Prototype</a>
+      <a class="site-nav__tab" href="index.html" aria-current="page">Design system</a>
+    </nav>
+    <button type="button" class="theme-switch" data-theme-toggle aria-pressed="false">
+      <span class="theme-switch__track" aria-hidden="true"></span>
+      Dark mode
+    </button>
+  </header>
+
+  <div class="ds-layout">
+
+    <!-- Collapsible sections (site.js, "Side nav"). Each header is a button
+         that opens its panel; the section you're reading opens itself. -->
+    <nav class="ds-nav" aria-label="Design system">
+      <h2 class="ds-nav__heading ds-nav__heading--start">Start</h2>
+      <a href="#overview">Overview</a>
+      <div class="ds-nav__section">
+        <h2 class="ds-nav__heading ds-nav__heading--2"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-foundations"><span>Foundations</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h2>
+        <div class="ds-nav__panel" id="nav-foundations"><div class="ds-nav__list">
+          <a href="#colour">Colour</a>
+          <a href="#gradient">Gradient</a>
+          <a href="#typography">Typography</a>
+          <a href="#spacing">Spacing</a>
+          <a href="#radius">Radius</a>
+          <a href="#elevation">Elevation</a>
+          <a href="#focus">Focus</a>
+          <a href="#icons">Icons</a>
+          <a href="#illustrations">Illustrations</a>
+          <a href="#logo">Logo</a>
+          <a href="#contrast">Contrast</a>
+        </div></div>
+      </div>
+      <div class="ds-nav__section">
+        <h2 class="ds-nav__heading ds-nav__heading--2"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-components"><span>Components</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h2>
+        <div class="ds-nav__panel" id="nav-components"><div class="ds-nav__list">
+          <div class="ds-nav__section">
+            <h3 class="ds-nav__heading ds-nav__heading--3"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-actionable"><span>Actionable</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h3>
+            <div class="ds-nav__panel" id="nav-actionable"><div class="ds-nav__list">
+                <a href="#actionable">All actionable</a>
+                <a href="#c-button">button</a>
+                <a href="#c-add">add</a>
+                <a href="#c-activity">activity</a>
+                <a href="#c-activity-selection">activitySelection</a>
+                <a href="#c-icon-button">iconButton</a>
+                <a href="#c-day-week-toggle">day-weekToggle</a>
+            </div></div>
+          </div>
+          <div class="ds-nav__section">
+            <h3 class="ds-nav__heading ds-nav__heading--3"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-feedback"><span>Feedback</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h3>
+            <div class="ds-nav__panel" id="nav-feedback"><div class="ds-nav__list">
+                <a href="#feedback">All feedback</a>
+                <a href="#c-habit-points">habitPoints</a>
+                <a href="#c-daily-rings">dailyRings</a>
+                <a href="#c-day">day</a>
+                <a href="#c-daily-met">dailyMet</a>
+                <a href="#c-live-stats">liveStats</a>
+                <a href="#c-review-metrics">reviewMetrics</a>
+                <a href="#c-activity-days">activityDays</a>
+                <a href="#c-completed-workout">completedWorkout</a>
+            </div></div>
+          </div>
+          <div class="ds-nav__section">
+            <h3 class="ds-nav__heading ds-nav__heading--3"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-inputs"><span>Inputs</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h3>
+            <div class="ds-nav__panel" id="nav-inputs"><div class="ds-nav__list">
+                <a href="#inputs">All inputs</a>
+                <a href="#c-slider">slider</a>
+                <a href="#c-tag">tag</a>
+                <a href="#c-activity-stats">activityStats</a>
+            </div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="ds-nav__section">
+        <h2 class="ds-nav__heading ds-nav__heading--2"><button type="button" class="ds-nav__toggle" aria-expanded="false" aria-controls="nav-patterns"><span>Patterns</span><span class="icon icon-16 icon-chevronDown" aria-hidden="true"></span></button></h2>
+        <div class="ds-nav__panel" id="nav-patterns"><div class="ds-nav__list">
+          <a href="#patterns-part">All patterns</a>
+          <a href="#c-navigation-bar">navigationBar</a>
+          <a href="#c-home-header">homeHeader</a>
+          <a href="#c-paused-header">pausedHeader</a>
+          <a href="#c-header">header</a>
+          <a href="#c-sheet">logProcess</a>
+          <a href="#c-discard-warning">discardWarning</a>
+          <a href="#c-sync-device">syncDevice, syncConnected</a>
+          <a href="#c-exercise-days">exerciseDays</a>
+          <a href="#c-daily-metrics">dailyMetrics</a>
+          <a href="#c-slider-card">sliderCard</a>
+          <a href="#c-activity-select">activitySelect</a>
+          <a href="#c-confirmation">confirmation</a>
+          <a href="#c-day-selector">daySelector</a>
+        </div></div>
+      </div>
+    </nav>
+
+    <main class="ds-main">
+
+      <!-- ==================================================================
+           OVERVIEW
+           ================================================================== -->
+      <section class="ds-part" id="overview" aria-labelledby="overview-title">
+        <h1 class="heading-1" id="overview-title">HabitHero design system</h1>
+        <p class="ds-lead">Foundations, components and patterns for the HabitHero app, in HTML and CSS.</p>
+        <div class="ds-guide">
+          <h2 class="ds-guide__label">Using it</h2>
+          <ul>
+            <li>Link <code>css/tokens.css</code>, <code>css/base.css</code> and <code>css/components.css</code>.</li>
+            <li>Each component has its own file in <code>css/components/</code>, named after the component.</li>
+            <li>Style with semantic tokens only, never primitives.</li>
+            <li>Dark mode: set <code>data-theme="dark"</code> on any element; everything inside switches.</li>
+            <li>This page reads its values from the same CSS, so it always matches the code.</li>
+          </ul>
+          <h2 class="ds-guide__label">Status</h2>
+          <ul class="ds-legend">
+            <li><span class="ds-status ds-status--built">Built</span> Ready to use.</li>
+            <li><span class="ds-status ds-status--partial">Partly built</span> Some variants still to come.</li>
+            <li><span class="ds-status ds-status--todo">Not started</span> Planned; not ready to use.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           FOUNDATIONS
+           ================================================================== -->
+      <section class="ds-part" aria-labelledby="foundations-title">
+        <h2 class="heading-2" id="foundations-title">Foundations</h2>
+
+        <!-- Colour -->
+        <section class="ds-section" id="colour" aria-labelledby="colour-title">
+          <h3 class="heading-3" id="colour-title">Colour</h3>
+          <p class="ds-lead">Two layers: primitives are the raw colours; semantic tokens say what a colour is for.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>Components use semantic tokens only, e.g. <code>--surface-brand</code>, <code>--text-primary</code>.</li>
+              <li>Semantic tokens switch between light and dark on their own.</li>
+              <li>Primitives (<code>--blue-700</code>, <code>--grey-50</code>) are for defining tokens, not for components.</li>
+            </ul>
+          </div>
+          <p class="ds-label">Primitives</p>
+          <div id="primitives"></div>
+          <p class="ds-label">Semantic tokens</p>
+          <div class="ds-table-wrap">
+            <table class="ds-table" id="semantic">
+              <thead><tr><th scope="col">Token</th><th scope="col">CSS variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Gradient -->
+        <section class="ds-section" id="gradient" aria-labelledby="gradient-title">
+          <h3 class="heading-3" id="gradient-title">Gradient</h3>
+          <p class="ds-lead">The brand gradient, for progress rings and the confirmation check.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Spec</h4>
+            <ul>
+              <li>Linear, 135° (top-left to bottom-right).</li>
+              <li>Stops: blue/700 0% → ice/200 50% → ice/100 100%.</li>
+            </ul>
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>CSS fills: <code>background: var(--gradient)</code>.</li>
+              <li>SVG strokes (rings): the shared <code>&lt;linearGradient id="hh-gradient"&gt;</code>, same stops.</li>
+            </ul>
+          </div>
+          <div class="ds-row">
+            <div class="ds-box"><i class="ds-gradient"></i><code>--gradient</code></div>
+            <div class="ds-box"><div class="ring" data-ds-ring="0.75"></div>SVG ring, 75%</div>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="ds-section" id="typography" aria-labelledby="type-title">
+          <h3 class="heading-3" id="type-title">Typography</h3>
+          <p class="ds-lead">Futura for headings; SF Pro for body text, captions and numbers.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Weights</h4>
+            <ul>
+              <li>Futura Medium (500): headings and the Habit Points numbers.</li>
+              <li>SF Pro Medium (510): body and caption 2.</li>
+              <li>SF Pro Semibold (590): caption 1 and the number styles.</li>
+            </ul>
+            <h4 class="ds-guide__label">Fallbacks</h4>
+            <ul>
+              <li>Jost replaces Futura and Inter replaces SF Pro where they aren't installed.</li>
+              <li>Fallback fonts round the weights to 500 and 600.</li>
+            </ul>
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>Apply a style with its class, e.g. <code>.heading-1</code>, <code>.body-base</code>.</li>
+              <li>Number styles are for figures only: timer (82px) and stats (40px).</li>
+            </ul>
+          </div>
+          <div id="type-scale"></div>
+        </section>
+
+        <!-- Spacing -->
+        <section class="ds-section" id="spacing" aria-labelledby="spacing-title">
+          <h3 class="heading-3" id="spacing-title">Spacing</h3>
+          <p class="ds-lead">A 4px grid: every gap, padding and size is a multiple of 4.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>Use the scale tokens, <code>--space-4</code> to <code>--space-64</code>.</li>
+            </ul>
+          </div>
+          <div class="ds-row" id="spacing-scale"></div>
+        </section>
+
+        <!-- Radius -->
+        <section class="ds-section" id="radius" aria-labelledby="radius-title">
+          <h3 class="heading-3" id="radius-title">Radius</h3>
+          <p class="ds-lead">Four corner radii, from small elements to sheets.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li><code>--radius-12</code>: small elements, e.g. activity rows, tags, inputs.</li>
+              <li><code>--radius-20</code>: cards, e.g. metric cards, slider cards, day pills.</li>
+              <li><code>--radius-32</code>: sheets and modals.</li>
+              <li><code>--radius-pill</code>: buttons, the add button and sliders.</li>
+            </ul>
+          </div>
+          <div class="ds-row">
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-12)"></i><code>--radius-12</code></div>
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-20)"></i><code>--radius-20</code></div>
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-32)"></i><code>--radius-32</code></div>
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-pill)"></i><code>--radius-pill</code></div>
+          </div>
+        </section>
+
+        <!-- Elevation -->
+        <section class="ds-section" id="elevation" aria-labelledby="elevation-title">
+          <h3 class="heading-3" id="elevation-title">Elevation</h3>
+          <p class="ds-lead">Drop shadows mark what you can interact with.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li><code>--elevation-4</code>: interactive elements, e.g. buttons, day pills.</li>
+              <li><code>--elevation-6</code>: emphasised interactive elements.</li>
+              <li><code>--elevation-up-4</code>: casts upward, for bars fixed to the bottom of the screen (navigation bar).</li>
+              <li>Static content has no shadow.</li>
+            </ul>
+          </div>
+          <div class="ds-row">
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-12);box-shadow:var(--elevation-4)"></i><code>--elevation-4</code>interactive</div>
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-12);box-shadow:var(--elevation-6)"></i><code>--elevation-6</code>emphasised</div>
+            <div class="ds-box"><i class="ds-shape" style="border-radius:var(--radius-12);box-shadow:var(--elevation-up-4)"></i><code>--elevation-up-4</code>upward</div>
+          </div>
+        </section>
+
+        <!-- Focus -->
+        <section class="ds-section" id="focus" aria-labelledby="focus-title">
+          <h3 class="heading-3" id="focus-title">Focus</h3>
+          <p class="ds-lead">A visible ring on whatever has keyboard focus.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Spec</h4>
+            <ul>
+              <li>2px ring in <code>border/brand</code>, 2px from the element.</li>
+              <li>Keyboard only (<code>:focus-visible</code>), so taps and clicks don't show it.</li>
+            </ul>
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>Applied to every interactive element by <code>css/base.css</code>; nothing to add.</li>
+              <li>Never remove it without a replacement. Press Tab on this page to see it.</li>
+            </ul>
+          </div>
+          <div class="ds-row">
+            <div class="ds-box">
+              <span class="ds-shape" style="border-radius:var(--radius-12);outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset)"></span>
+              <code>--focus-ring-*</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- Icons -->
+        <section class="ds-section" id="icons" aria-labelledby="icons-title">
+          <h3 class="heading-3" id="icons-title">Icons <span class="ds-status ds-status--built">Built</span></h3>
+          <p class="ds-lead">32 icons, each in 24 and 16px.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>24px: <code>.icon .icon-bell</code>. 16px: add <code>.icon-16</code>.</li>
+              <li>Icons take the text colour (<code>currentColor</code>); set it with an icon token, e.g. <code>--icon-brand</code>.</li>
+            </ul>
+            <h4 class="ds-guide__label">Accessibility</h4>
+            <ul>
+              <li>Next to a label: <code>aria-hidden="true"</code>.</li>
+              <li>On its own in a button: give the button an <code>aria-label</code>.</li>
+            </ul>
+          </div>
+          <div class="ds-assets" id="icon-list"></div>
+        </section>
+
+        <!-- Illustrations -->
+        <section class="ds-section" id="illustrations" aria-labelledby="ills-title">
+          <h3 class="heading-3" id="ills-title">Illustrations <span class="ds-status ds-status--built">Built</span></h3>
+          <p class="ds-lead">10 activity pictograms, in 20 and 24px.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>20px: <code>.illustration .illustration-run</code>. 24px: add <code>.illustration-24</code>.</li>
+              <li>Like icons, they take the text colour and switch with the theme.</li>
+            </ul>
+            <h4 class="ds-guide__label">Accessibility</h4>
+            <ul>
+              <li>Always shown with the activity name, so mark them <code>aria-hidden="true"</code>.</li>
+            </ul>
+          </div>
+          <div class="ds-assets" id="ill-list"></div>
+        </section>
+
+        <!-- Logo -->
+        <section class="ds-section" id="logo" aria-labelledby="logo-title">
+          <h3 class="heading-3" id="logo-title">Logo</h3>
+          <p class="ds-lead">The HabitHero mark: a gradient "H" dumbbell.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>File: <code>assets/Logo.svg</code>. 40px in the home header.</li>
+              <li>Its colours are fixed: it looks the same in light and dark.</li>
+              <li>Beside the name "HabitHero", give it an empty <code>alt=""</code>; on its own, <code>alt="HabitHero logo"</code>.</li>
+            </ul>
+          </div>
+          <div class="ds-row">
+            <div class="ds-box"><img src="../assets/Logo.svg" width="64" height="64" alt="HabitHero logo">64px</div>
+            <div class="ds-box"><img src="../assets/Logo.svg" width="40" height="40" alt="">40px (header)</div>
+          </div>
+        </section>
+
+        <!-- Contrast -->
+        <section class="ds-section" id="contrast" aria-labelledby="contrast-title">
+          <h3 class="heading-3" id="contrast-title">Contrast (WCAG AA)</h3>
+          <p class="ds-lead">Every token pairing in use, checked against WCAG AA in both modes.</p>
+          <div class="ds-guide">
+            <h4 class="ds-guide__label">Targets</h4>
+            <ul>
+              <li>Text: 4.5:1.</li>
+              <li>Large text (24px+, or 18.66px+ bold): 3:1.</li>
+              <li>Icons and other UI parts: 3:1.</li>
+            </ul>
+            <h4 class="ds-guide__label">Usage</h4>
+            <ul>
+              <li>Ratios are worked out live from the tokens, so they stay current.</li>
+              <li>Using a new pairing? Add it to the table (<code>design-system/site.js</code>) to check it.</li>
+            </ul>
+          </div>
+          <div class="ds-table-wrap">
+            <table class="ds-table" id="contrast-table">
+              <thead><tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           COMPONENTS
+           ================================================================== -->
+      <section class="ds-part" aria-labelledby="components-title">
+        <h2 class="heading-2" id="components-title">Components</h2>
+
+        <!-- ---------------- Actionable ---------------- -->
+        <h3 class="heading-3 ds-group" id="actionable">Actionable</h3>
+
+        <article class="ds-component" id="c-button">
+          <div class="ds-component__head"><h4 class="heading-4">button</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.button--brand</code>, <code>--secondary</code>, <code>--discard</code> · <code>css/components/button.css</code> · Property: state</p>
+          <p class="ds-lead">Triggers an action. Three types: primary, secondary and discard.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Primary (<code>.button--brand</code>): the main action. One per screen.</li>
+              <li>Secondary (<code>.button--secondary</code>): other actions. Use as many as needed.</li>
+              <li>Discard (<code>.button--discard</code>): destructive actions. Add <code>.button--outlined</code> for a border.</li>
+              <li>Full width by default; set <code>width: auto</code> to fit the content (e.g. Sync Device).</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Disable with the <code>disabled</code> attribute, not just a class.</li>
+              <li>Icons inside a labelled button are <code>aria-hidden="true"</code>.</li>
+            </ul>
+          </div>
+          <p class="ds-label">Primary</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--brand">Start <span class="icon icon-playFilled" aria-hidden="true"></span></button></div><figcaption>primaryDefault</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--brand is-pressed">Start <span class="icon icon-playFilled" aria-hidden="true"></span></button></div><figcaption>primaryPressed</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--brand" disabled>Start <span class="icon icon-playFilled" aria-hidden="true"></span></button></div><figcaption>primaryDisabled</figcaption></figure>
+          </div>
+          <p class="ds-label">Secondary</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--secondary">More</button></div><figcaption>secondaryDefault</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--secondary is-pressed">More</button></div><figcaption>secondaryPressed</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--secondary" disabled>More</button></div><figcaption>secondaryDisabled</figcaption></figure>
+          </div>
+          <p class="ds-label">Hug width with icon</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><button type="button" class="button button--secondary" style="width:auto">Sync Device <span class="icon icon-16 icon-watch" aria-hidden="true"></span></button></div><figcaption>Sync Device (record setup)</figcaption></figure>
+          </div>
+          <p class="ds-label">Discard</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--discard">Discard</button></div><figcaption>discard</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--discard button--outlined">Discard</button></div><figcaption>discard, outlined (log details)</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><button type="button" class="button button--discard" disabled>Discard</button></div><figcaption>discardDisabled</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;button type="button" class="button button--brand"&gt;
+  Start &lt;span class="icon icon-playFilled" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="button button--secondary"&gt;More&lt;/button&gt;
+&lt;button type="button" class="button button--discard"&gt;Discard&lt;/button&gt;
+&lt;button type="button" class="button button--brand" disabled&gt;Start&lt;/button&gt;</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-add">
+          <div class="ds-component__head"><h4 class="heading-4">add</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.fab--primary</code>, <code>.fab--secondary</code> · <code>css/components/add.css</code> · Variants: Primary, Secondary</p>
+          <p class="ds-lead">A round + button for adding something new.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Primary (<code>.fab--primary</code>): the main add action, e.g. logging a workout from the navigation bar.</li>
+              <li>Secondary (<code>.fab--secondary</code>): adding within a section, e.g. a custom tag on the journal screen.</li>
+            </ul>
+            <h5 class="ds-guide__label">Spec</h5>
+            <ul>
+              <li>Secondary has a 2px inside border in its icon colour.</li>
+              <li>No pressed state.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Icon only, so always give it an <code>aria-label</code>, e.g. "Add a company tag".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><button type="button" class="fab fab--primary" aria-label="Add"><span class="icon icon-add" aria-hidden="true"></span></button></div><figcaption>Primary</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><button type="button" class="fab fab--secondary" aria-label="Add"><span class="icon icon-add" aria-hidden="true"></span></button></div><figcaption>Secondary</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;button type="button" class="fab fab--primary" aria-label="Log an activity"&gt;
+  &lt;span class="icon icon-add" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-activity">
+          <div class="ds-component__head"><h4 class="heading-4">activity</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.activity-row</code> · <code>css/components/activity.css</code> · Variants: isSelected false / true</p>
+          <p class="ds-lead">A row with an activity pictogram and name, for choosing what to log.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>As a choice: one row can be selected at a time (isSelected = true, the pressed look).</li>
+              <li>As a shortcut, e.g. the + overlay's Recent list: a plain button that goes straight to logging.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>As a choice, each row is a <code>&lt;label&gt;</code> around a hidden radio button.</li>
+              <li>Radios give single selection and arrow-key movement for free.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><span class="activity-row"><span class="illustration illustration-run" aria-hidden="true"></span>Run</span></div><figcaption>isSelected = false</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--w280"><span class="activity-row is-selected"><span class="illustration illustration-run" aria-hidden="true"></span>Run</span></div><figcaption>isSelected = true</figcaption></figure>
+          </div>
+          <p class="ds-label">Try it: pick one</p>
+          <fieldset class="ds-stage ds-stage--w280" style="flex-direction:column;gap:var(--space-8);border-style:dashed">
+            <legend class="visually-hidden">Activity</legend>
+            <label class="activity-row"><input type="radio" name="ds-activity" value="run" class="visually-hidden" checked><span class="illustration illustration-run" aria-hidden="true"></span>Run</label>
+            <label class="activity-row"><input type="radio" name="ds-activity" value="swim" class="visually-hidden"><span class="illustration illustration-swim" aria-hidden="true"></span>Swim</label>
+            <label class="activity-row"><input type="radio" name="ds-activity" value="cycle" class="visually-hidden"><span class="illustration illustration-cycle" aria-hidden="true"></span>Cycle</label>
+          </fieldset>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;fieldset&gt;
+  &lt;legend class="visually-hidden"&gt;Activity&lt;/legend&gt;
+  &lt;label class="activity-row"&gt;
+    &lt;input type="radio" name="activity" value="run" class="visually-hidden" checked&gt;
+    &lt;span class="illustration illustration-run" aria-hidden="true"&gt;&lt;/span&gt;Run
+  &lt;/label&gt;
+  …
+&lt;/fieldset&gt;</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-activity-selection">
+          <div class="ds-component__head"><h4 class="heading-4">activitySelection</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.activity-selection</code> · <code>css/components/activity-selection.css</code>, <code>js/components/activity-selection.js</code> · Variants: collapsed, expanded</p>
+          <p class="ds-lead">A dropdown for choosing the activity to record.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Press to open the list; pick an activity to close it.</li>
+              <li>The list floats over the screen. Options are activity chips (isSelected = false), lighter than the 2px trigger.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Esc closes the list.</li>
+              <li>Arrow keys move through the options.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage" style="width:280px;min-height:520px;align-items:flex-start">
+              <div class="activity-selection" data-activity-selection data-value="run"></div>
+            </div><figcaption>Live: collapsed; press to expand</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;div class="activity-selection" data-activity-selection data-value="run"&gt;&lt;/div&gt;
+&lt;script src="js/components/activity-selection.js"&gt;&lt;/script&gt;
+
+el.addEventListener('activitychange', (e) =&gt; console.log(e.detail.value));</code></pre></details>
+        </article>
+        <article class="ds-component" id="c-icon-button">
+          <div class="ds-component__head"><h4 class="heading-4">iconButton</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.icon-button</code> · <code>css/components/icon-button.css</code></p>
+          <p class="ds-lead">A button that is just an icon, e.g. back, close, notifications.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Spec</h5>
+            <ul>
+              <li>24px icon in a 44×44 touch target.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Always give it an <code>aria-label</code>, e.g. "Back".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><button type="button" class="icon-button" aria-label="Notifications"><span class="icon icon-bell" aria-hidden="true"></span></button></div><figcaption>bell</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><button type="button" class="icon-button" aria-label="Close"><span class="icon icon-cancel" aria-hidden="true"></span></button></div><figcaption>close</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component ds-component--todo" id="c-day-week-toggle">
+          <div class="ds-component__head"><h4 class="heading-4">day-weekToggle</h4><span class="ds-status ds-status--todo">Not started</span></div>
+          <p class="ds-meta">Variants: day, week · Activity tab</p>
+        </article>
+
+        <!-- ---------------- Feedback ---------------- -->
+        <h3 class="heading-3 ds-group" id="feedback">Feedback</h3>
+
+        <article class="ds-component" id="c-habit-points">
+          <div class="ds-component__head"><h4 class="heading-4">progressRing / habitPoints</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>HH.pointsRing()</code> · <code>js/progress-ring.js</code>, <code>css/components/progress-ring.css</code></p>
+          <p class="ds-lead">Progress towards the weekly Habit Points goal.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li><code>HH.pointsRing(points, goal)</code> returns the ring; put it in a 184px <code>.ring</code>.</li>
+              <li>The arc fills with the brand gradient as points grow.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>The numbers are hidden from screen readers, so give the <code>.ring</code> <code>role="img"</code> and a label, e.g. "750 of 1,000 Habit Points this week".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring" data-ds-points="750" style="width:184px;height:184px"></div></div><figcaption>750 / 1,000</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring" data-ds-points="1000" style="width:184px;height:184px"></div></div><figcaption>1,000 / 1,000</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>el.innerHTML = HH.pointsRing(750, 1000);</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-daily-rings">
+          <div class="ds-component__head"><h4 class="heading-4">progressRing / dailyRings</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>HH.dailyRing()</code> · Variants: steps, distance, heart, calories</p>
+          <p class="ds-lead">A small ring showing progress on one daily metric.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li><code>HH.dailyRing(icon, progress)</code>: an icon name and progress from 0 to 1 (default 1, full).</li>
+              <li>Put it in a 68px <code>.ring</code>. Used on stat cards.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring ring--daily" data-ds-daily="feet" style="width:68px;height:68px"></div></div><figcaption>steps</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring ring--daily" data-ds-daily="pin" style="width:68px;height:68px"></div></div><figcaption>distance</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring ring--daily" data-ds-daily="heartbeat" style="width:68px;height:68px"></div></div><figcaption>heart</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="ring ring--daily" data-ds-daily="fire" style="width:68px;height:68px"></div></div><figcaption>calories</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-day">
+          <div class="ds-component__head"><h4 class="heading-4">dayToggle / day</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.day</code>, <code>.day--done</code> · <code>css/components/day-toggle.css</code> · Variants: isSelected false / true</p>
+          <p class="ds-lead">One day of the week, ticked once a workout is logged.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li><code>.day</code>: not done. Add <code>.day--done</code> to tick it.</li>
+              <li>Shown as a row of seven in exerciseDays.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>The letter alone is ambiguous (two Ts, two Ss), so add hidden text, e.g. "Tuesday: done".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><div class="day"><span>M</span><span class="icon icon-16 icon-check" aria-hidden="true"></span></div></div><figcaption>isSelected = false</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="day day--done"><span>M</span><span class="icon icon-16 icon-check" aria-hidden="true"></span></div></div><figcaption>isSelected = true</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-daily-met">
+          <div class="ds-component__head"><h4 class="heading-4">metricCards / dailyMet</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.stat-card</code> · <code>css/components/metric-cards.css</code></p>
+          <p class="ds-lead">A card for one daily stat: title, value and a daily ring.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Shown in a 2×2 grid on the home screen (dailyMetrics).</li>
+              <li>The grid (drag) icon means the card can be moved to rearrange the grid.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage" style="width:212px;padding:var(--space-24)">
+              <div class="stat-card" style="width:164px">
+                <div class="stat-card__header"><p class="stat-card__title">Steps</p><span class="icon icon-drag" aria-hidden="true"></span></div>
+                <div class="stat-card__body"><p class="stat-card__value">10,000</p><div class="ring" data-ds-daily="feet" style="width:68px;height:68px"></div></div>
+              </div>
+            </div><figcaption>Steps</figcaption></figure>
+          </div>
+        </article>
+        <article class="ds-component" id="c-live-stats">
+          <div class="ds-component__head"><h4 class="heading-4">liveStats</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.live-stats</code> · <code>css/components/live-stats.css</code></p>
+          <p class="ds-lead">Time, distance and pace while recording.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Recording and stopped: all three at 82px, each with a body/large label under it, 56px apart.</li>
+              <li>Record setup: the 82px time with a 40px row for distance and pace.</li>
+            </ul>
+            <h5 class="ds-guide__label">Spec</h5>
+            <ul>
+              <li>Fixed-width digits, so numbers don't jump as they count.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad">
+              <div class="live-stats" role="timer">
+                <p class="live-stats__metric"><span class="visually-hidden">Time </span><span class="live-stats__value">00:00</span></p>
+                <p class="live-stats__metric"><span class="live-stats__value">0.00</span><span class="live-stats__label">Distance (km)</span></p>
+                <p class="live-stats__metric"><span class="live-stats__value">0’00”</span><span class="live-stats__label">Pace (/km)</span></p>
+              </div>
+            </div><figcaption>Recording (record2)</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad" style="align-items:flex-start">
+              <div class="live-stats live-stats--setup">
+                <p class="live-stats__metric"><span class="visually-hidden">Time </span><span class="live-stats__value">00:00</span></p>
+                <p class="live-stats__row"><span class="live-stats__value">0.00km</span><span class="live-stats__value">00’00”</span></p>
+              </div>
+            </div><figcaption>Setup (record1)</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component ds-component--todo" id="c-review-metrics">
+          <div class="ds-component__head"><h4 class="heading-4">reviewMetrics</h4><span class="ds-status ds-status--todo">Not started</span></div>
+          <p class="ds-meta">Variants: time, distance, zoneMins, calories · Activity tab</p>
+        </article>
+        <article class="ds-component ds-component--todo" id="c-activity-days">
+          <div class="ds-component__head"><h4 class="heading-4">activityDays</h4><span class="ds-status ds-status--todo">Not started</span></div>
+          <p class="ds-meta">Variants: exercise true / false · Activity tab</p>
+        </article>
+        <article class="ds-component ds-component--todo" id="c-completed-workout">
+          <div class="ds-component__head"><h4 class="heading-4">completedWorkout</h4><span class="ds-status ds-status--todo">Not started</span></div>
+          <p class="ds-meta">Variants: collapsed, expanded · Activity tab</p>
+        </article>
+
+        <!-- ---------------- Inputs ---------------- -->
+        <h3 class="heading-3 ds-group" id="inputs">Inputs</h3>
+
+        <article class="ds-component" id="c-slider">
+          <div class="ds-component__head"><h4 class="heading-4">slider</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.slider</code> · <code>css/components/slider.css</code>, <code>js/components/slider.js</code> · Property: state</p>
+          <p class="ds-lead">Choose one of three levels: 0%, 50% or 100%.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Tap or drag; it snaps to the nearest step. The examples below are live.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>A native range input, so arrow keys and screen readers work.</li>
+              <li>Label it, so screen readers hear e.g. "Effort, 50%".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage" style="width:300px"><input type="range" class="slider" min="0" max="2" step="1" value="0" aria-label="Example slider, empty" data-slider></div><figcaption>empty</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage" style="width:300px"><input type="range" class="slider" min="0" max="2" step="1" value="1" aria-label="Example slider, moderate" data-slider></div><figcaption>moderate</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage" style="width:300px"><input type="range" class="slider" min="0" max="2" step="1" value="2" aria-label="Example slider, full" data-slider></div><figcaption>full</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;input type="range" class="slider" min="0" max="2" step="1" value="1"
+       aria-label="Effort" data-slider&gt;
+&lt;script src="js/components/slider.js"&gt;&lt;/script&gt;</code></pre></details>
+        </article>
+        <article class="ds-component" id="c-tag">
+          <div class="ds-component__head"><h4 class="heading-4">tag</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.tag</code> · <code>css/components/tag.css</code> · Variants: isSelected false / true</p>
+          <p class="ds-lead">Selectable labels that add context, e.g. who you trained with.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Any number can be selected. Tap or Space toggles a tag.</li>
+              <li>Colours match the secondary button: default and pressed.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Each tag is a <code>&lt;label&gt;</code> around a hidden checkbox.</li>
+              <li>Group related tags in a <code>&lt;fieldset&gt;</code> with a legend.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><span class="tag">Tag</span></div><figcaption>isSelected = false</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><span class="tag is-selected">Tag</span></div><figcaption>isSelected = true</figcaption></figure>
+          </div>
+          <p class="ds-label">Try it: Company</p>
+          <fieldset class="ds-stage" style="width:393px;max-width:100%;flex-wrap:wrap;gap:var(--space-12);justify-content:flex-start;border-style:dashed">
+            <legend class="visually-hidden">Company</legend>
+            <label class="tag"><input type="checkbox" name="ds-company" value="solo" class="visually-hidden">Solo</label><label class="tag"><input type="checkbox" name="ds-company" value="partner" class="visually-hidden">Partner</label><label class="tag"><input type="checkbox" name="ds-company" value="friends" class="visually-hidden" checked>Friends</label><label class="tag"><input type="checkbox" name="ds-company" value="family" class="visually-hidden">Family</label><label class="tag"><input type="checkbox" name="ds-company" value="group" class="visually-hidden">Group</label><label class="tag"><input type="checkbox" name="ds-company" value="coach/pt" class="visually-hidden">Coach/PT</label>
+          </fieldset>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;label class="tag"&gt;
+  &lt;input type="checkbox" name="company" value="solo" class="visually-hidden"&gt;Solo
+&lt;/label&gt;</code></pre></details>
+        </article>
+        <article class="ds-component" id="c-activity-stats">
+          <div class="ds-component__head"><h4 class="heading-4">activityStats</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.activity-stat</code>, <code>.activity-journal</code> · <code>css/components/activity-stats.css</code> · Variants: metrics, Journal</p>
+          <p class="ds-lead">Rows for an activity's details, plus a Journal card.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Metrics rows: a button that opens an editor, or <code>.activity-stat--input</code> to type the value in.</li>
+              <li>Journal card: a preview. Tapping anywhere on it opens the journal screen, where notes and tags are added.</li>
+              <li>The card shows the journal text, or "How did it go?" when empty, with the chosen tags below.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Type-in rows are a <code>&lt;label&gt;</code> around the input, so the whole row focuses it.</li>
+            </ul>
+          </div>
+          <p class="ds-label">metrics: empty and completed</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad" style="flex-direction:column;gap:var(--space-8)">
+              <button type="button" class="activity-stat"><span class="icon icon-calendar" aria-hidden="true"></span><span class="activity-stat__text">Date</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-pin" aria-hidden="true"></span><span class="activity-stat__text">Distance</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-clock" aria-hidden="true"></span><span class="activity-stat__text">Time</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-heartbeat" aria-hidden="true"></span><span class="activity-stat__text">Active zone mins</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-fire" aria-hidden="true"></span><span class="activity-stat__text">Calories</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button>
+            </div><figcaption>Empty</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad" style="flex-direction:column;gap:var(--space-8)">
+              <button type="button" class="activity-stat"><span class="icon icon-calendar" aria-hidden="true"></span><span class="activity-stat__text">Sun 9th 9:00</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-pin" aria-hidden="true"></span><span class="activity-stat__text">5km</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-clock" aria-hidden="true"></span><span class="activity-stat__text">30:00</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-heartbeat" aria-hidden="true"></span><span class="activity-stat__text">25mins</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button><button type="button" class="activity-stat"><span class="icon icon-fire" aria-hidden="true"></span><span class="activity-stat__text">330</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button>
+            </div><figcaption>Completed</figcaption></figure>
+          </div>
+          <p class="ds-label">Journal</p>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad"><div class="activity-journal">
+                <button type="button" class="activity-stat"><span class="icon icon-journal" aria-hidden="true"></span><span class="activity-stat__text">Journal (optional)</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button>
+                <p class="activity-journal__preview" data-placeholder="How did it go?"></p>
+                <div class="activity-journal__tags"></div>
+              </div></div><figcaption>Empty</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad"><div class="activity-journal">
+                <button type="button" class="activity-stat"><span class="icon icon-journal" aria-hidden="true"></span><span class="activity-stat__text">Journal (optional)</span><span class="icon icon-16 icon-chevronRight" aria-hidden="true"></span></button>
+                <p class="activity-journal__preview" data-placeholder="How did it go?">Felt strong on the hills, kept a steady pace.</p>
+                <div class="activity-journal__tags"><span class="tag is-selected">Solo</span><span class="tag is-selected">Motivated</span><span class="tag is-selected">Snack</span><span class="tag is-selected">7–8hrs</span></div>
+              </div></div><figcaption>Completed</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;button type="button" class="activity-stat"&gt;
+  &lt;span class="icon icon-calendar" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="activity-stat__text"&gt;Sun 9th 9:00&lt;/span&gt;
+  &lt;span class="icon icon-16 icon-chevronRight" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;div class="activity-journal"&gt;
+  &lt;button type="button" class="activity-stat"&gt;…Journal (optional)…&lt;/button&gt;
+  &lt;p class="activity-journal__preview" data-placeholder="How did it go?"&gt;&lt;/p&gt;
+  &lt;div class="activity-journal__tags"&gt;&lt;span class="tag is-selected"&gt;Solo&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           PATTERNS
+           ================================================================== -->
+      <section class="ds-part" id="patterns-part" aria-labelledby="patterns-title">
+        <h2 class="heading-2" id="patterns-title">Patterns</h2>
+        <p class="ds-lead">Larger pieces built from components: headers, sheets, modals and screen sections.</p>
+
+        <article class="ds-component" id="c-navigation-bar">
+          <div class="ds-component__head"><h4 class="heading-4">navigationBar</h4><span class="ds-status ds-status--partial">Partly built</span></div>
+          <p class="ds-meta"><code>.tab-bar</code> · <code>css/components/navigation-bar.css</code> · Variants: home, Activity (not built yet)</p>
+          <p class="ds-lead">The app's main navigation, fixed to the bottom of the screen.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Four tabs (Home, Activity, Rewards, Profile) around the primary add button.</li>
+              <li>The current tab is brand-coloured.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>A <code>&lt;nav&gt;</code> labelled "Main"; the current tab has <code>aria-current="page"</code>.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="padding-top:var(--space-32)">
+              <nav class="tab-bar" aria-label="Example navigation bar">
+                <button type="button" class="tab-bar__item" aria-current="page"><span class="icon icon-home" aria-hidden="true"></span>Home</button>
+                <button type="button" class="tab-bar__item"><span class="icon icon-pulse" aria-hidden="true"></span>Activity</button>
+                <div class="tab-bar__add"><button type="button" class="fab fab--primary" aria-label="Log an activity"><span class="icon icon-add" aria-hidden="true"></span></button></div>
+                <button type="button" class="tab-bar__item"><span class="icon icon-trophy" aria-hidden="true"></span>Rewards</button>
+                <button type="button" class="tab-bar__item"><span class="icon icon-profile" aria-hidden="true"></span>Profile</button>
+              </nav>
+            </div><figcaption>home</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-home-header">
+          <div class="ds-component__head"><h4 class="heading-4">headers / homeHeader</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.home-header</code> · <code>css/components/headers.css</code></p>
+          <p class="ds-lead">The home screen header: logo, app name and notifications.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Home screen only; other screens use headers / header.</li>
+              <li>Top padding leaves room for the phone's status bar; don't draw one.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="padding-bottom:var(--space-24)">
+              <header class="home-header">
+                <div class="home-header__row">
+                  <img class="home-header__logo" src="../assets/Logo.svg" width="40" height="40" alt="">
+                  <p class="home-header__title heading-1">HabitHero</p>
+                  <button type="button" class="icon-button" aria-label="Notifications"><span class="icon icon-bell" aria-hidden="true"></span></button>
+                </div>
+              </header>
+            </div><figcaption>homeHeader</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-paused-header">
+          <div class="ds-component__head"><h4 class="heading-4">pausedHeader</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.paused-header</code> · <code>css/components/paused-header.css</code></p>
+          <p class="ds-lead">Shows that recording has stopped, with the paused time.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Top of the stopped recording screen.</li>
+              <li>Top padding leaves room for the phone's status bar.</li>
+            </ul>
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Add <code>.paused-header--enter</code> when recording stops: the yellow slides down, then "Stopped" follows and eases the time down.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Text stays dark in both modes, so it passes on the yellow (8.54:1).</li>
+              <li>With reduced motion, it fades in instead of sliding.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone">
+              <header class="paused-header"><p class="paused-header__label">Stopped</p><p class="paused-header__time">00:00</p></header>
+            </div><figcaption>Stopped, 00:00</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="height:260px;justify-content:flex-start">
+              <header class="paused-header paused-header--enter" data-ds-replay><p class="paused-header__label">Stopped</p><p class="paused-header__time">00:00</p></header>
+            </div><figcaption>Entrance (record3 → record4) · <button type="button" class="ds-replay" data-ds-replay-btn>Replay</button></figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;header class="paused-header"&gt;
+  &lt;p class="paused-header__label"&gt;Stopped&lt;/p&gt;
+  &lt;p class="paused-header__time"&gt;12:34&lt;/p&gt;
+&lt;/header&gt;</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-header">
+          <div class="ds-component__head"><h4 class="heading-4">headers / header</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.header</code> · <code>css/components/headers.css</code></p>
+          <p class="ds-lead">A back button and centred title, for every screen except home.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Used on record setup, log details and journal.</li>
+              <li>Top padding leaves room for the phone's status bar.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>The title is the screen's <code>&lt;h1&gt;</code>.</li>
+              <li>The back button is an icon button: 44px target, labelled "Back".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone"><header class="header"><button type="button" class="icon-button" aria-label="Back"><span class="icon icon-chevronLeft" aria-hidden="true"></span></button><p class="header__title heading-1">Activity</p></header></div><figcaption>Activity</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone"><header class="header"><button type="button" class="icon-button" aria-label="Back"><span class="icon icon-chevronLeft" aria-hidden="true"></span></button><p class="header__title heading-1">Journal</p></header></div><figcaption>Journal</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;header class="header"&gt;
+  &lt;button type="button" class="icon-button" aria-label="Back"&gt;
+    &lt;span class="icon icon-chevronLeft" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;h1 class="header__title heading-1" tabindex="-1"&gt;Activity&lt;/h1&gt;
+&lt;/header&gt;</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-sheet">
+          <div class="ds-component__head"><h4 class="heading-4">modals / logProcess</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.sheet</code> · <code>css/components/sheet.css</code></p>
+          <p class="ds-lead">A bottom sheet for starting or logging a workout, opened from the add button.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Slides up over 300ms (ease-in) on a 25% black backdrop.</li>
+              <li>Closes with the close button, the backdrop or Esc.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Focus moves into the sheet; the screen behind is inert.</li>
+              <li>On close, focus returns to the add button.</li>
+              <li>With reduced motion it fades instead of sliding.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="background:var(--backdrop);padding-top:var(--space-48)">
+              <div class="sheet">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <p class="heading-3" style="color:var(--text-contrast)">Record</p>
+                  <button type="button" class="icon-button" aria-label="Close" style="margin-right:-10px"><span class="icon icon-cancel" aria-hidden="true"></span></button>
+                </div>
+                <button type="button" class="button button--brand">Start <span class="icon icon-playFilled" aria-hidden="true"></span></button>
+              </div>
+            </div><figcaption>Sheet, shown open (content cut down)</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-discard-warning">
+          <div class="ds-component__head"><h4 class="heading-4">modals / discardWarning</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.modal</code> · <code>css/components/modal.css</code>, <code>js/components/modal.js</code></p>
+          <p class="ds-lead">Asks for confirmation before a destructive action, e.g. discarding an activity.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Cancel is the brand button; Discard is red text.</li>
+              <li>Esc or the backdrop cancels.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>An alert dialog (<code>role="alertdialog"</code>); the screen behind is inert.</li>
+              <li>Focus starts on Cancel, the safe choice.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="position:relative;height:440px;justify-content:center;align-items:center">
+              <div style="padding:var(--space-24)"><button type="button" class="button button--discard" data-ds-open-modal="ds-discard" style="width:200px">Discard</button></div>
+              <div class="modal-layer is-open" data-modal="ds-discard">
+                <div class="modal-backdrop" data-modal-close></div>
+                <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="ds-discard-title" aria-describedby="ds-discard-text">
+                  <span class="modal__icon icon icon-alert" aria-hidden="true"></span>
+                  <h2 class="modal__title" id="ds-discard-title">Are you sure?</h2>
+                  <p class="modal__text" id="ds-discard-text">Discarding this activity will erase it permanently</p>
+                  <div class="modal__actions">
+                    <button type="button" class="button button--brand" data-modal-close autofocus>Cancel</button>
+                    <button type="button" class="button button--discard" data-modal-confirm>Discard</button>
+                  </div>
+                </div>
+              </div>
+            </div><figcaption>Live: Cancel or Discard closes it; the button reopens it</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;div class="modal-layer" data-modal="discard"&gt;
+  &lt;div class="modal-backdrop" data-modal-close&gt;&lt;/div&gt;
+  &lt;div class="modal" role="alertdialog" aria-modal="true"
+       aria-labelledby="discard-title" aria-describedby="discard-text"&gt;
+    &lt;span class="modal__icon icon icon-alert" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;h2 class="modal__title" id="discard-title"&gt;Are you sure?&lt;/h2&gt;
+    &lt;p class="modal__text" id="discard-text"&gt;Discarding this activity will erase it permanently&lt;/p&gt;
+    &lt;div class="modal__actions"&gt;
+      &lt;button type="button" class="button button--brand" data-modal-close autofocus&gt;Cancel&lt;/button&gt;
+      &lt;button type="button" class="button button--discard" data-modal-confirm&gt;Discard&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HH.modal(layer).open(discardButton);</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-sync-device">
+          <div class="ds-component__head"><h4 class="heading-4">sync / syncDevice, syncConnected</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.sync-sheet</code>, <code>.sync-card</code> · <code>css/components/sync-device.css</code>, <code>js/components/sync-device.js</code></p>
+          <p class="ds-lead">A sheet for connecting a device, opened from Sync Device on record setup.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>Two views: a device list, then "Connected to".</li>
+              <li>Tap the raised card to connect. Back to the list: it reads "Synced today" with the time and goes flat.</li>
+              <li>Done, the backdrop or Esc closes it.</li>
+            </ul>
+            <h5 class="ds-guide__label">Spec</h5>
+            <ul>
+              <li>Sheet: radius 32, padding 20 / 16, gap 24.</li>
+              <li>Cards: radius 12, 24px icon.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Focus moves to the title; the screen behind is inert.</li>
+              <li>On close, focus returns to Sync Device.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="background:var(--backdrop);padding-top:var(--space-48)">
+              <div class="sheet sync-sheet" role="group" aria-labelledby="ds-sync-a-title">
+                <div class="sync-sheet__view" data-sync-view="devices">
+                  <div class="sync-sheet__bar"><button type="button" class="sync-sheet__done">Done</button></div>
+                  <h2 class="sync-sheet__title heading-3" id="ds-sync-a-title" tabindex="-1">Sync device</h2>
+                  <button type="button" class="sync-card sync-card--action">
+                    <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status">Sync</span></span>
+                    <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span></span>
+                  </button>
+                  <div class="sync-card">
+                    <span class="sync-card__text"><span class="sync-card__name">iPhone 14</span><span class="sync-card__status">Synced today, 09:00</span></span>
+                    <span class="sync-card__side"><span class="icon icon-phone sync-card__icon" aria-hidden="true"></span></span>
+                  </div>
+                </div>
+              </div>
+            </div><figcaption>syncDevice</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="background:var(--backdrop);padding-top:var(--space-48)">
+              <div class="sheet sync-sheet" role="group" aria-labelledby="ds-sync-b-connected-title">
+                <div class="sync-sheet__view" data-sync-view="connected">
+                  <div class="sync-sheet__bar">
+                    <button type="button" class="icon-button" aria-label="Back"><span class="icon icon-chevronLeft" aria-hidden="true"></span></button>
+                    <button type="button" class="sync-sheet__done">Done</button>
+                  </div>
+                  <h2 class="sync-sheet__title heading-3" id="ds-sync-b-connected-title" tabindex="-1">Connected to</h2>
+                  <div class="sync-card">
+                    <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status">Synced today, 09:00</span></span>
+                    <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span><span class="sync-card__battery"><span class="visually-hidden">Battery </span>100%</span></span>
+                  </div>
+                </div>
+              </div>
+            </div><figcaption>syncConnected</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="position:relative;height:440px;justify-content:center;align-items:center">
+              <div style="padding:var(--space-24);display:flex;justify-content:center"><button type="button" class="button button--secondary" style="width:auto" data-ds-open-sync>Sync Device <span class="icon icon-16 icon-watch" aria-hidden="true"></span></button></div>
+              <div class="sheet-layer" data-sync>
+                <div class="sheet-backdrop" data-sync-close></div>
+                <div class="sheet sync-sheet" role="dialog" aria-modal="true" aria-labelledby="ds-sync-live-title">
+                  <div class="sync-sheet__view" data-sync-view="devices">
+                  <div class="sync-sheet__bar"><button type="button" class="sync-sheet__done" data-sync-close>Done</button></div>
+                  <h2 class="sync-sheet__title heading-3" id="ds-sync-live-title" tabindex="-1">Sync device</h2>
+                  <button type="button" class="sync-card sync-card--action" data-sync-connect="apple-watch">
+                    <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status" data-sync-status>Sync</span></span>
+                    <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span></span>
+                  </button>
+                  <div class="sync-card">
+                    <span class="sync-card__text"><span class="sync-card__name">iPhone 14</span><span class="sync-card__status">Synced today, 09:00</span></span>
+                    <span class="sync-card__side"><span class="icon icon-phone sync-card__icon" aria-hidden="true"></span></span>
+                  </div>
+                </div>
+                  <div class="sync-sheet__view" data-sync-view="connected" hidden>
+                  <div class="sync-sheet__bar">
+                    <button type="button" class="icon-button" aria-label="Back" data-sync-back><span class="icon icon-chevronLeft" aria-hidden="true"></span></button>
+                    <button type="button" class="sync-sheet__done" data-sync-close>Done</button>
+                  </div>
+                  <h2 class="sync-sheet__title heading-3" id="ds-sync-live-connected-title" tabindex="-1">Connected to</h2>
+                  <div class="sync-card">
+                    <span class="sync-card__text"><span class="sync-card__name">Apple Watch</span><span class="sync-card__status" data-sync-status>Synced today, 09:00</span></span>
+                    <span class="sync-card__side"><span class="icon icon-watch sync-card__icon" aria-hidden="true"></span><span class="sync-card__battery"><span class="visually-hidden">Battery </span>100%</span></span>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div><figcaption>Live: open it, tap Apple Watch, go back, Done</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;div class="sheet-layer" data-sync&gt;
+  &lt;div class="sheet-backdrop" data-sync-close&gt;&lt;/div&gt;
+  &lt;div class="sheet sync-sheet" role="dialog" aria-modal="true" aria-labelledby="sync-title"&gt;
+    &lt;div class="sync-sheet__view" data-sync-view="devices"&gt;
+      &lt;div class="sync-sheet__bar"&gt;&lt;button type="button" class="sync-sheet__done" data-sync-close&gt;Done&lt;/button&gt;&lt;/div&gt;
+      &lt;h2 class="sync-sheet__title heading-3" id="sync-title" tabindex="-1"&gt;Sync device&lt;/h2&gt;
+      &lt;button type="button" class="sync-card sync-card--action" data-sync-connect="apple-watch"&gt;
+        &lt;span class="sync-card__text"&gt;
+          &lt;span class="sync-card__name"&gt;Apple Watch&lt;/span&gt;&lt;span class="sync-card__status"&gt;Sync&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="sync-card__side"&gt;&lt;span class="icon icon-watch sync-card__icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      …
+    &lt;/div&gt;
+    &lt;div class="sync-sheet__view" data-sync-view="connected" hidden&gt; … &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HH.syncDevice(layer).open(syncButton);</code></pre></details>
+        </article>
+
+        <article class="ds-component" id="c-exercise-days">
+          <div class="ds-component__head"><h4 class="heading-4">exerciseDays</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.week-days</code> · <code>css/components/exercise-days.css</code></p>
+          <p class="ds-lead">The week at a glance: seven day pills, Monday to Sunday.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Ticked days are days with a logged workout.</li>
+              <li>Used on the home screen and the confirmation.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad"><ol class="week-days" data-ds-week></ol></div><figcaption>Demo week: Mon, Wed, Fri done</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-daily-metrics">
+          <div class="ds-component__head"><h4 class="heading-4">dailyMetrics</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.stat-grid</code> · <code>css/components/daily-metrics.css</code></p>
+          <p class="ds-lead">Today's stats as a 2×2 grid of stat cards.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Steps, distance, active zone minutes and calories, on the home screen.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone-pad" style="display:block">
+              <ul class="stat-grid" data-ds-metrics></ul>
+            </div><figcaption>Today</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="ds-component" id="c-slider-card">
+          <div class="ds-component__head"><h4 class="heading-4">sliderCard</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.slider-card</code> · <code>css/components/slider-card.css</code></p>
+          <p class="ds-lead">A slider with its title and a 0% / 50% / 100% scale.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Effort and Feel on log details.</li>
+              <li>Inside the card, the slider track is surface/background.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>The title is the slider's <code>&lt;label&gt;</code>, so screen readers hear e.g. "Effort, 50%".</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage"><div class="slider-card"><label class="slider-card__title heading-4" for="ds-effort">Effort</label><div class="slider-card__scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><input type="range" id="ds-effort" class="slider" min="0" max="2" step="1" value="0" data-slider></div></div><figcaption>Effort, empty</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage"><div class="slider-card"><label class="slider-card__title heading-4" for="ds-feel">Feel</label><div class="slider-card__scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><input type="range" id="ds-feel" class="slider" min="0" max="2" step="1" value="1" data-slider></div></div><figcaption>Feel, moderate</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;div class="slider-card"&gt;
+  &lt;label class="slider-card__title heading-4" for="effort"&gt;Effort&lt;/label&gt;
+  &lt;div class="slider-card__scale" aria-hidden="true"&gt;
+    &lt;span&gt;0%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;input type="range" id="effort" class="slider" min="0" max="2" step="1" value="0" data-slider&gt;
+&lt;/div&gt;</code></pre></details>
+        </article>
+        <article class="ds-component" id="c-activity-select">
+          <div class="ds-component__head"><h4 class="heading-4">activitySelect</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.activity-select</code> · <code>css/components/activity-select.css</code>, <code>js/components/activity-select.js</code></p>
+          <p class="ds-lead">A scrolling row of activity chips, for changing the activity being logged.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Usage</h5>
+            <ul>
+              <li>Top of log details; starts on the activity already chosen.</li>
+              <li>Chips hug their label; the selected one has the pressed look.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>Arrow keys change the activity; the chosen chip scrolls into view.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="padding:var(--space-16)">
+              <fieldset class="activity-select" data-activity-select data-value="run"></fieldset>
+            </div><figcaption>Live, set to Run; scroll sideways</figcaption></figure>
+          </div>
+          <details class="ds-code"><summary>Code</summary><pre><code>&lt;fieldset class="activity-select" data-activity-select data-value="run"&gt;&lt;/fieldset&gt;
+&lt;script src="js/activities.js"&gt;&lt;/script&gt;
+&lt;script src="js/components/activity-select.js"&gt;&lt;/script&gt;</code></pre></details>
+        </article>
+        <article class="ds-component" id="c-confirmation">
+          <div class="ds-component__head"><h4 class="heading-4">confirmation</h4><span class="ds-status ds-status--built">Built</span></div>
+          <p class="ds-meta"><code>.confirmation</code> · <code>css/components/confirmation.css</code>, <code>js/components/confirmation.js</code></p>
+          <p class="ds-lead">Celebrates a logged workout and shows the week's progress.</p>
+          <div class="ds-guide">
+            <h5 class="ds-guide__label">Behaviour</h5>
+            <ul>
+              <li>The ring draws itself full and the check appears.</li>
+              <li>After 1s, the week's day pills, the streak and Continue slide up.</li>
+            </ul>
+            <h5 class="ds-guide__label">Accessibility</h5>
+            <ul>
+              <li>With reduced motion, the check and the bottom section fade in; the ring shows full straight away.</li>
+            </ul>
+          </div>
+          <div class="ds-specimens">
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="height:852px">
+              <section class="confirmation" data-ds-confirmation></section>
+            </div><figcaption>Sunday logged, goal met · <button type="button" class="ds-replay" data-ds-confirmation-replay>Replay</button></figcaption></figure>
+          </div>
+        </article>
+        <article class="ds-component ds-component--todo" id="c-day-selector">
+          <div class="ds-component__head"><h4 class="heading-4">daySelector</h4><span class="ds-status ds-status--todo">Not started</span></div>
+          <p class="ds-meta">Activity tab</p>
+        </article>
+
+
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/site-nav.js"></script>
+  <script src="../js/progress-ring.js"></script>
+  <script src="../js/components/exercise-days.js"></script>
+  <script src="../js/activities.js"></script>
+  <script src="../js/components/activity-selection.js"></script>
+  <script src="../js/components/activity-select.js"></script>
+  <script src="../js/components/slider.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/sync-device.js"></script>
+  <script src="../js/components/confirmation.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

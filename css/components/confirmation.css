@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Confirmation (code only — Figma draws it as confirmation1, 2 and Final).
+   Built from Brett's screenshot (2026-11-26), no Figma read.
+
+   confirmation1: the ring draws itself full and the check appears;
+   "Good Job! You've completed your workout".
+   confirmation2 → Final: after a 1s delay the week's day pills, the streak
+   and Continue slide up together from the bottom of the screen.
+
+   Markup is filled in by js/components/confirmation.js:
+     <section class="confirmation" data-confirmation></section>
+
+   Read from the screenshot (to confirm): ring 184 (same as habitPoints),
+   check ~56 in icon/brand, title heading/1, message body/medium,
+   streak heading/4 in capitals; gaps estimated. Animation timings are an
+   estimate apart from Brett's 1s delay. Reduced motion: no drawing or
+   sliding, everything simply fades in.
+   ========================================================================== */
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  /* Figma: ring ~155 from the top including the 47px status bar → 104 below it */
+  padding: calc(var(--status-bar-space) + 60px) var(--space-24) var(--space-24); /* Figma: 104 incl. the 44 bar */
+  overflow: hidden;
+  text-align: center;
+}
+
+.confirmation__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.confirmation__ring { position: relative; }
+.confirmation__ring .ring__content { color: var(--icon-brand); }
+.confirmation__check { width: 56px; height: 56px; }
+.confirmation__title {
+  margin-top: var(--space-40);
+  color: var(--text-contrast);
+}
+.confirmation__text {
+  color: var(--text-contrast);
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line);
+  font-weight: var(--weight-medium);
+}
+
+.confirmation__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+}
+.confirmation__streak {
+  margin-top: var(--space-40);
+  color: var(--text-contrast);
+  text-transform: uppercase; /* Figma shows capitals; screen readers get "1 week streak" */
+}
+.confirmation__bottom .button { margin-top: var(--space-64); }
+
+/* ---- animation ------------------------------------------------------------
+   0–800ms ring draws · 700–1000ms check pops in · after the 1s delay
+   (2000ms) the bottom group slides up from below the screen in 500ms. */
+.confirmation--play .ring__arc {
+  animation: confirmation-ring 800ms ease-out both;
+}
+.confirmation--play .confirmation__check {
+  animation: confirmation-check 300ms ease-out 700ms both;
+}
+.confirmation--play .confirmation__bottom {
+  animation: confirmation-up 500ms ease-out 2000ms both;
+}
+
+@keyframes confirmation-ring {
+  from { stroke-dashoffset: var(--ring-length); }
+}
+@keyframes confirmation-check {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes confirmation-up {
+  from { transform: translateY(calc(100% + var(--space-24))); } /* starts just below the screen edge */
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmation--play .ring__arc { animation: none; }
+  .confirmation--play .confirmation__check { animation: confirmation-fade 200ms linear both; }
+  .confirmation--play .confirmation__bottom { animation: confirmation-fade 200ms linear 1000ms both; }
+}
+@keyframes confirmation-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

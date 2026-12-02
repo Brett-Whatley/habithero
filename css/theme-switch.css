@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Theme switch — "Dark mode" toggle (code only, not a Figma component).
+   Shared by the design system top bar and the prototype page (moved out of
+   design-system/site.css, 2026-12-02) so both look the same.
+
+     <button type="button" class="theme-switch" aria-pressed="false">
+       <span class="theme-switch__track" aria-hidden="true"></span>
+       Dark mode
+     </button>
+
+   A real toggle button: aria-pressed says whether dark mode is on, so the
+   label stays "Dark mode" either way. Each page wires its own behaviour
+   (design-system/site.js, js/app.js).
+   ========================================================================== */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-pill);
+  color: var(--text-contrast);
+  font-size: var(--body-base-size); /* same text as the site switch beside it */
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.theme-switch__track {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-primary);
+  border: 1px solid var(--border-brand);
+}
+.theme-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface-brand);
+  transition: transform 150ms ease;
+}
+.theme-switch[aria-pressed="true"] .theme-switch__track::after { transform: translateX(16px); }

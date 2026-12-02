@@ -1,0 +1,40 @@
+/* ==========================================================================
+   progressRing (Figma: progressRing / habitPoints, progressRing / dailyRings)
+   Drawn by HH.ring() in js/progress-ring.js: a track circle plus a gradient
+   arc whose length is set from the data.
+   ========================================================================== */
+.ring { position: relative; flex-shrink: 0; }
+.ring svg { display: block; }
+.ring__track { stroke: var(--surface-primary); }
+.ring__arc   { stroke: url(#hh-ring-gradient); }
+.ring__core  { fill: var(--surface-primary); } /* dailyRings centre = the card colour, as in Figma (Brett, 2026-11-26) */
+.ring__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* habitPoints: "750 / 1,000" stacked with a divider */
+.points-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-heading); /* Futura, intentionally: the Habit Points numbers use the heading font */
+  font-size: var(--heading-1-size);
+  line-height: var(--heading-1-line);
+  font-weight: var(--weight-heading);
+  letter-spacing: 0.4px;
+  color: var(--text-brand);
+}
+.points-numbers__divider {
+  width: 88px; /* Figma: 90 */
+  height: 2px;
+  background: currentColor;
+}
+
+/* dailyRings: icon in the middle */
+.ring--daily .ring__content { color: var(--icon-contrast); }

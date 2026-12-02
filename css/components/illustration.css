@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Illustration (Figma: Foundations → illustrations, illustration/20 and /24)
+   Vector pictograms, traced from the Figma bitmaps by Brett (2026-11-25).
+   One file serves both sizes. Drawn as a CSS mask so they take the text
+   colour (currentColor), like icons, and switch with light/dark mode.
+     <span class="illustration illustration-run" aria-hidden="true"></span>      20px
+     <span class="illustration illustration-24 illustration-run" ...></span>    24px
+   ========================================================================== */
+.illustration {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--illustration) center / contain no-repeat;
+          mask: var(--illustration) center / contain no-repeat;
+}
+.illustration-24 { width: 24px; height: 24px; }
+
+.illustration-boxing   { --illustration: url("../../assets/illustrations/boxing.svg"); }
+.illustration-cycle    { --illustration: url("../../assets/illustrations/cycle.svg"); }
+.illustration-football { --illustration: url("../../assets/illustrations/football.svg"); }
+.illustration-run      { --illustration: url("../../assets/illustrations/run.svg"); }
+.illustration-swim     { --illustration: url("../../assets/illustrations/swim.svg"); }
+.illustration-tennis   { --illustration: url("../../assets/illustrations/tennis.svg"); }
+.illustration-walk     { --illustration: url("../../assets/illustrations/walk.svg"); }
+.illustration-weights  { --illustration: url("../../assets/illustrations/weights.svg"); }
+.illustration-workout  { --illustration: url("../../assets/illustrations/workout.svg"); }
+.illustration-yoga     { --illustration: url("../../assets/illustrations/yoga.svg"); }

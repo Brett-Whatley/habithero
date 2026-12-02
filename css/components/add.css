@@ -1,0 +1,28 @@
+/* ==========================================================================
+   add (Figma: add — Primary, Secondary)
+   56px round button with a + icon. No pressed state (per Brett).
+   Primary is the raised + in the navigation bar.
+     light: primary blue/700 + blue/100 icon · secondary blue/100 + blue/700
+     dark:  primary ice/100 + grey/700 icon  · secondary grey/700 + ice/100
+   ========================================================================== */
+.fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elevation-4);
+}
+
+.fab--primary {
+  background: var(--components-add-primary);
+  color: var(--icon-invert);
+}
+
+/* secondary — the border matches the icon */
+.fab--secondary {
+  background: var(--components-button-secondary);
+  border: 2px solid currentColor; /* Figma: 2px, inside (border-box keeps it inside the 56px) */
+  color: var(--icon-brand);
+}

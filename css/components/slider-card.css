@@ -1,0 +1,45 @@
+/* ==========================================================================
+   sliderCard (Figma: sliderCard — Default). "Used on the activity logging page."
+   Built from Brett's screenshot (2026-11-26), no Figma read.
+
+   Title, a row of three scale labels, and a slider. The title is a real
+   <label> for the slider; the scale labels are visual only (the slider
+   already announces "50%").
+
+     <div class="slider-card">
+       <label class="slider-card__title heading-4" for="effort">Effort</label>
+       <div class="slider-card__scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+       <input type="range" id="effort" class="slider" min="0" max="2" step="1" value="0" data-slider>
+     </div>
+
+   Figma → code: 277 × 116 hugging; padding 16, radius 20, surface/primary.
+   Title heading/4; scale caption/2. Gap title → scale raised from 4 to 12
+   (Brett), so the card is 124 tall. Slider track is surface/background.
+   ========================================================================== */
+.slider-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-12); /* title → scale: 12 (Brett, 2026-11-26) */
+  padding: var(--space-16);
+  background: var(--surface-primary);
+  border-radius: var(--radius-20);
+}
+.slider-card__title { color: var(--text-contrast); }
+
+.slider-card__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-primary);
+  font-size: var(--caption-size);   /* caption/2 (confirmed by Brett) */
+  line-height: var(--caption-line);
+  font-weight: var(--weight-medium);
+}
+
+.slider-card .slider {
+  --slider-track: var(--surface-background);
+  width: 100%; /* spans the card, so the 50% and 100% dots sit under their labels
+                  (the bare slider is 244 wide; found on log details, 2026-11-26) */
+  /* the input is 44px for touch; Figma's slider is 32. Top: -6 plus the card's
+     12px gap, because the scale and slider are one group with no gap. */
+  margin: -18px 0 -6px;
+}

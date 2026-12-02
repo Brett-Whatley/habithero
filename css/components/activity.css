@@ -1,0 +1,54 @@
+/* ==========================================================================
+   activity (Figma: activity — isSelected false / true)
+   Figma draws it 37px tall; snapped to 36px. The ::before extends the tap
+   area to 44px without changing how it looks.
+
+   Two uses:
+   1. Action (overlay "Recent" list): a <button> that goes straight to
+      logging. Pressed shows on :active.
+   2. Choice (pick the activity you're logging): only one can be selected,
+      so each is a <label> around a hidden radio input. The browser handles
+      single selection and arrow keys; isSelected = true looks like pressed.
+
+     <label class="activity-row">
+       <input type="radio" name="activity" value="run" class="visually-hidden">
+       <span class="illustration illustration-run" aria-hidden="true"></span>Run
+     </label>
+   ========================================================================== */
+.activity-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-16);
+  background: var(--surface-primary);
+  border: 1px solid currentColor; /* the border matches the label */
+  border-radius: var(--radius-12);
+  box-shadow: var(--elevation-4);
+  color: var(--text-contrast);
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.activity-row::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.activity-row:active,
+.activity-row.is-pressed,
+.activity-row:has(input:checked),
+.activity-row.is-selected {
+  background: var(--components-button-secondary-pressed);
+  color: var(--components-button-secondary-pressed-content);
+}
+
+/* choice version: label + hidden radio */
+label.activity-row { cursor: pointer; }
+.activity-row:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}

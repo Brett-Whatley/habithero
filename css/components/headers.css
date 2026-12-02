@@ -1,0 +1,59 @@
+/* ==========================================================================
+   headers / homeHeader (Figma; headers / header not built yet)
+   Logo, title and notification bell. No fake status bar, but its 44px space
+   is kept (--status-bar-space) so the row sits 60 from the top, as in Figma.
+   ========================================================================== */
+.home-header {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  padding: calc(var(--status-bar-space) + var(--space-16)) var(--space-24) var(--space-16); /* Figma: row 60 from the top */
+  background: var(--surface-primary);
+  border-radius: 0 0 var(--radius-12) var(--radius-12);
+  box-shadow: var(--elevation-4);
+}
+.home-header__row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--space-12);
+}
+.home-header__logo { width: 40px; height: 40px; }
+.home-header__title { color: var(--text-primary); }
+.home-header .icon-button {
+  justify-self: end;
+  margin-right: -10px; /* keep the 24px bell where Figma puts it; the 44px target overhangs */
+}
+
+/* ==========================================================================
+   headers / header (Figma). Back button and centred title, used on record
+   setup, log details (Activity) and journal. Built from Brett's screenshot
+   of the log activity screen (2026-11-26), no Figma read.
+
+     <header class="header">
+       <button type="button" class="icon-button" aria-label="Back">
+         <span class="icon icon-chevronLeft" aria-hidden="true"></span>
+       </button>
+       <h1 class="header__title heading-1" tabindex="-1">Activity</h1>
+     </header>
+
+   Confirmed by Brett: title heading/1, text/contrast; chevron 24px from the
+   edge. No fill or shadow. Top padding: status bar space + 16.
+   ========================================================================== */
+.header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px; /* back button · title · balancing space */
+  align-items: center;
+  flex-shrink: 0;
+  padding: calc(var(--status-bar-space) + var(--space-16)) var(--space-24) var(--space-8);
+  background: var(--surface-background);
+}
+.header .icon-button {
+  color: var(--icon-contrast);
+  margin-left: -10px; /* the 24px chevron sits 24px from the edge; its 44px target overhangs */
+}
+.header__title {
+  text-align: center;
+  color: var(--text-contrast);
+}

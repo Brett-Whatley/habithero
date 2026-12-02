@@ -1,0 +1,68 @@
+/* ==========================================================================
+   button (Figma: button — state = primaryDefault, primaryPressed,
+           primaryDisabled, secondaryDefault, secondaryPressed,
+           secondaryDisabled, discard, discardDisabled; read 2026-11-25)
+
+   Pressed shows on :active. .is-pressed shows it statically (design system
+   site only), like picking the Pressed variant in Figma.
+   Disabled: use the real `disabled` attribute (or aria-disabled="true").
+
+     <button type="button" class="button button--brand">Start</button>
+     <button type="button" class="button button--secondary">More</button>
+     <button type="button" class="button button--discard">Discard</button>
+   ========================================================================== */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8); /* Figma: 10, snapped to the 4px grid */
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elevation-4);
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium); /* body/base */
+  text-align: center;
+  transition: background-color 120ms ease;
+}
+
+/* primary (brand) — identical in light and dark */
+.button--brand {
+  background: var(--components-button-brand);
+  color: var(--text-invert); /* the icon follows the label colour */
+}
+.button--brand:not(:disabled, [aria-disabled="true"]):active,
+.button--brand.is-pressed { background: var(--components-button-brand-pressed); }
+
+/* secondary — the border matches the label and icon */
+.button--secondary {
+  background: var(--components-button-secondary);
+  border: 1px solid currentColor;
+  color: var(--text-brand);
+}
+.button--secondary:not(:disabled, [aria-disabled="true"]):active,
+.button--secondary.is-pressed {
+  background: var(--components-button-secondary-pressed);
+  color: var(--components-button-secondary-pressed-content);
+}
+
+/* discard — red text on the background; no shadow, no pressed state in Figma */
+.button--discard {
+  background: var(--surface-background);
+  color: var(--components-button-discard); /* Figma: func/error/contrast; lighter red in dark */
+  box-shadow: none;
+}
+/* outlined — the log details form's Discard has a red outline in Figma
+   (logActivity, 2026-11-26); the discard warning's Discard doesn't. The border
+   takes the label colour, like the secondary button. */
+.button--outlined { border: 1px solid currentColor; }
+
+/* disabled — Figma uses the Overlay blend mode, which makes the button
+   invisible on a white background. Code dims it instead. */
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

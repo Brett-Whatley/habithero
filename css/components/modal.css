@@ -1,0 +1,97 @@
+/* ==========================================================================
+   modals / discardWarning (Figma: modals). Built from Brett's screenshot
+   (2026-11-26), no Figma read. "Pop-up or dialog box that sits over the main
+   screen and requires user interaction before returning to the page."
+
+   Like the bottom sheet, it lives inside the phone frame: a 25% backdrop
+   dims the screen, which becomes inert. Behaviour: js/components/modal.js.
+
+     <div class="modal-layer" data-modal="discard">
+       <div class="modal-backdrop" data-modal-close></div>
+       <div class="modal" role="alertdialog" aria-modal="true"
+            aria-labelledby="discard-title" aria-describedby="discard-text">
+         <span class="modal__icon icon icon-alert" aria-hidden="true"></span>
+         <h2 class="modal__title" id="discard-title">Are you sure?</h2>
+         <p class="modal__text" id="discard-text">Discarding this activity will erase it permanently</p>
+         <div class="modal__actions">
+           <button type="button" class="button button--brand" data-modal-close autofocus>Cancel</button>
+           <button type="button" class="button button--discard" data-modal-confirm>Discard</button>
+         </div>
+       </div>
+     </div>
+
+   Confirmed by Brett: padding 20 vertical / 16 horizontal; alert icon 66
+   (an exception to the 4px grid) in func/signal/contrast, decorative; gaps
+   24 / 8 / 40; title body/large, message body/base. Card 358 wide, radius 32.
+   ========================================================================== */
+.modal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: var(--space-16);
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-overlay);
+}
+.modal-layer.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity var(--duration-overlay) var(--ease-overlay);
+}
+.modal-layer.is-open .modal-backdrop { opacity: 1; }
+
+.modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(358px, 100%);
+  padding: var(--space-20) var(--space-16); /* Brett: 20 vertical, 16 horizontal */
+  background: var(--surface-background);
+  border-radius: var(--radius-32);
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity var(--duration-overlay) var(--ease-overlay),
+              transform var(--duration-overlay) var(--ease-overlay);
+}
+.modal-layer.is-open .modal { opacity: 1; transform: none; }
+
+.modal__icon {
+  width: 66px;  /* Brett: 66, an exception to the 4px grid for this modal */
+  height: 66px;
+  color: var(--func-signal-contrast);
+}
+.modal__title {
+  margin-top: var(--space-24);
+  color: var(--text-contrast);
+  font-size: var(--body-large-size);  /* body/large 32/48 */
+  line-height: var(--body-large-line);
+  font-weight: var(--weight-medium);
+}
+.modal__text {
+  margin-top: var(--space-8);
+  color: var(--text-primary);
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.modal__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  width: 100%;
+  margin-top: var(--space-40);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal { transform: none; }
+}

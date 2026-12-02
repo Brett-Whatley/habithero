@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Components — index. One file per Figma component in css/components/,
+   named after the Figma component. Semantic tokens only.
+   Pages link this one file; add new components here.
+   ========================================================================== */
+
+/* Foundations */
+@import url("components/icon.css");
+@import url("components/illustration.css");
+
+/* Actionable */
+@import url("components/button.css");
+@import url("components/add.css");
+@import url("components/activity.css");
+@import url("components/activity-selection.css");
+@import url("components/activity-select.css");
+
+/* Inputs */
+@import url("components/slider.css");
+@import url("components/tag.css");
+@import url("components/activity-stats.css");
+
+/* Feedback */
+@import url("components/progress-ring.css");
+@import url("components/day-toggle.css");
+@import url("components/metric-cards.css");
+
+/* Patterns */
+@import url("components/navigation-bar.css");
+@import url("components/headers.css");
+@import url("components/paused-header.css");
+@import url("components/live-stats.css");
+@import url("components/confirmation.css");
+@import url("components/exercise-days.css");
+@import url("components/daily-metrics.css");
+@import url("components/slider-card.css");
+
+/* Code only, now in Figma as modals: sheet = logProcess, modal = discardWarning */
+@import url("components/icon-button.css");
+@import url("components/sheet.css");
+@import url("components/modal.css");
+@import url("components/sync-device.css"); /* Figma: sync › syncDevice, syncConnected */

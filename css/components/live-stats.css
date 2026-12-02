@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Live stats (code only — Figma draws it on the record screens, not as a
+   component). Built from Brett's screenshots (2026-11-26), no Figma read.
+
+   Recording (record2): time, distance and pace, each 82px (special-case
+   number, 123px line). Labels are body/large directly under the number
+   (no gap, just line height); 56px between metrics.
+
+     <div class="live-stats" role="timer">
+       <p class="live-stats__metric"><span class="visually-hidden">Time </span>
+         <span class="live-stats__value" data-stat="time">00:00</span></p>
+       <p class="live-stats__metric"><span class="live-stats__value" data-stat="distance">0.00</span>
+         <span class="live-stats__label">Distance (km)</span></p>
+       <p class="live-stats__metric"><span class="live-stats__value" data-stat="pace">0'00"</span>
+         <span class="live-stats__label">Pace (/km)</span></p>
+     </div>
+
+   Setup (record1): the 82px time with a row of 40px numbers under it
+   ("0.00km  00'00""). Gaps in that row are estimated (to confirm).
+   ========================================================================== */
+.live-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-56); /* Brett: 56 between metrics */
+  color: var(--text-contrast);
+  text-align: center;
+}
+.live-stats__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.live-stats__value {
+  font-size: var(--number-large-size); /* 82px */
+  line-height: 1.5;                    /* 123px, as in Figma */
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;  /* digits don't jump while it counts */
+}
+.live-stats__label {
+  font-size: var(--body-large-size);   /* body/large 32/48 */
+  line-height: var(--body-large-line);
+  font-weight: var(--weight-medium);
+}
+
+/* ---- setup layout (record1) --------------------------------------------- */
+.live-stats--setup { gap: 0; }
+.live-stats__row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-24);
+}
+.live-stats__row .live-stats__value {
+  font-size: var(--number-small-size); /* 40px special-case number */
+  line-height: 1.5;
+}

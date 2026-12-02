@@ -1,0 +1,8 @@
+/* ==========================================================================
+   dailyMetrics (Figma) — 2×2 grid of metric cards (see metric-cards.css)
+   ========================================================================== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+}

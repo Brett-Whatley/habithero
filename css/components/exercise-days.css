@@ -1,0 +1,8 @@
+/* ==========================================================================
+   exerciseDays (Figma) — a row of seven day pills (see day-toggle.css)
+   ========================================================================== */
+.week-days {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8); /* Figma: 10, snapped to the 4px grid */
+}

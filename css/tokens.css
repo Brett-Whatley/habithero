@@ -1,0 +1,276 @@
+/* ==========================================================================
+   HabitHero design tokens — mirrors the Figma variable collections.
+
+   1. Primitives   raw values (Figma "primitives" collection)
+   2. Semantic     what each value is for (Figma "semantic" collection),
+                   light mode by default
+   3. Dark mode    semantic overrides under [data-theme="dark"]
+
+   Rule: components.css and screens.css only use semantic tokens (section 2),
+   spacing, radius, elevation and type tokens — never colour primitives.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] { /* [data-theme="light"] lets a light area sit inside a dark page */
+  /* ------------------------------------------------------------------------
+     1. PRIMITIVES
+     ------------------------------------------------------------------------ */
+
+  /* blue */
+  --blue-100: #EBE5FF;
+  --blue-200: #C7B8FF;
+  --blue-300: #B19FFF;
+  --blue-400: #9380FF;
+  --blue-500: #6F62FF;
+  --blue-600: #4E4EFF;
+  --blue-700: #4247F6;
+  --blue-800: #002FD8;
+  --blue-900: #001F9C;
+
+  /* grey */
+  --grey-50:  #FFFFFF;
+  --grey-100: #E2E2E2;
+  --grey-200: #C8C8C8;
+  --grey-300: #AEAEAE;
+  --grey-400: #959595;
+  --grey-500: #767676;
+  --grey-600: #656565;
+  --grey-700: #595959;
+  --grey-800: #393939;
+  --grey-900: #252525;
+
+  /* ice */
+  --ice-100: #9EF8F8;
+  --ice-200: #95F0EF;
+  --ice-300: #94EEEE;
+  --ice-400: #60BABA;
+  --ice-500: #439F9F;
+  --ice-600: #228485;
+  --ice-700: #007273;
+  --ice-800: #006A6B;
+  --ice-900: #005051;
+
+  /* green */
+  --green-100: #9EFF86;
+  --green-200: #0CC600;
+  --green-300: #09A800;
+  --green-400: #025300;
+
+  /* yellow */
+  --yellow-100: #FFE4BB;
+  --yellow-200: #FFD693;
+  --yellow-300: #F4B740;
+  --yellow-400: #DAA026;
+
+  /* red */
+  --red-100: #FFAB93;
+  --red-200: #FF8868;
+  --red-300: #BC0400;
+  --red-400: #8E0B00;
+
+  /* spacing — 4px grid */
+  --space-4:  4px;
+  --space-8:  8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px; /* added 2026-11-26: gap between live stats */
+  --space-64: 64px;
+
+  /* status bar room (code only). Figma draws a 44px 9:41 bar at the top of
+     each screen; code draws no fake bar but keeps its space, or the phone's
+     real safe area if that is taller. Headers add their own padding below it.
+     (Brett, 2026-11-26: the header needed room for the time and battery.) */
+  --status-bar-space: max(44px, env(safe-area-inset-top));
+
+  /* radius */
+  --radius-12: 12px;
+  --radius-20: 20px;
+  --radius-32: 32px;   /* Figma variable radius/radius-full — overlay sheet top corners */
+  --radius-pill: 9999px; /* only where Figma clearly shows a pill */
+
+  /* elevation */
+  --elevation-4: 0 4px 4px 0 rgba(0, 0, 0, 0.25); /* interactive */
+  --elevation-6: 0 6px 4px 0 rgba(0, 0, 0, 0.25); /* emphasised interactive */
+  --elevation-up-4: 0 -4px 4px 0 rgba(0, 0, 0, 0.25); /* Figma elevation/-4: casts upward (navigation bar) */
+
+  /* typography — families */
+  --font-heading: Futura, "Futura PT", "Jost", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+
+  /* typography — weights, as Figma reports them (read 2026-11-25).
+     SF Pro is a variable font, so Apple devices show 510 / 590 exactly;
+     fallback fonts round to the nearest weight they have (500 / 600). */
+  --weight-heading:  500; /* Futura Medium: headings, Habit Points numbers */
+  --weight-medium:   510; /* SF Pro Medium: body, caption 2 */
+  --weight-semibold: 590; /* SF Pro Semibold: caption 1, number styles */
+
+  /* typography — text styles (size / line height) */
+  --heading-1-size: 32px;  --heading-1-line: 48px;
+  --heading-2-size: 28px;  --heading-2-line: 42px;
+  --heading-3-size: 24px;  --heading-3-line: 36px;
+  --heading-4-size: 20px;  --heading-4-line: 30px;
+  --body-large-size: 32px;  --body-large-line: 48px; /* restored 2026-11-26: discardWarning, pausedHeader */
+  --body-medium-size: 20px; --body-medium-line: 30px;
+  --body-base-size: 16px;   --body-base-line: 24px;
+  --caption-size: 12px;     --caption-line: 18px;
+  --number-large-size: 82px; /* timer */
+  --number-small-size: 40px; /* stats */
+
+  /* motion */
+  --duration-overlay: 300ms;
+  --ease-overlay: ease-in;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC TOKENS — light mode (default)
+     ------------------------------------------------------------------------ */
+
+  /* surface */
+  --surface-brand:      var(--blue-700);
+  --surface-primary:    var(--blue-100);
+  --surface-contrast:   var(--ice-300);
+  --surface-background: var(--grey-50);
+
+  /* text */
+  --text-primary:   var(--grey-700);
+  --text-contrast:  var(--grey-900);
+  --text-brand:     var(--blue-700);
+  --text-secondary: var(--ice-800); /* was ice/700; Figma changed it (read 2026-11-25); dark too */
+  --text-invert:    var(--blue-100);
+
+  /* icon */
+  --icon-brand:     var(--blue-700);
+  --icon-secondary: var(--ice-700);
+  --icon-invert:    var(--blue-100);
+  --icon-contrast:  var(--grey-900);
+  --icon-primary:   var(--blue-700); /* new in Figma (confirmed by Brett 2026-11-26) */
+
+  /* border */
+  --border-brand:     var(--blue-800);
+  --border-secondary: var(--ice-800);
+
+  /* functional — same in both modes */
+  --func-error-background:    var(--red-100);
+  --func-error-contrast:      var(--red-300);
+  --func-error-border:        var(--red-400);
+  --func-positive-background: var(--green-100);
+  --func-positive-contrast:   var(--green-300);
+  --func-positive-border:     var(--green-400);
+  --func-signal-background:   var(--yellow-100);
+  --func-signal-contrast:     var(--yellow-300);
+  --func-signal-border:       var(--yellow-400);
+
+  /* components */
+  --components-tags-default:                var(--blue-100);
+  --components-tags-selected:               var(--ice-400);
+  --components-button-brand:                var(--blue-700);
+  --components-button-brand-pressed:        var(--blue-800);
+  --components-button-secondary:            var(--blue-100);
+  --components-button-secondary-pressed:    var(--ice-300); /* was ice/400; lighter so ice/900 text passes AA */
+  /* text, icon and border on a pressed secondary button / activity row.
+     Code only: not a Figma variable yet. ice/900 is the darkest ice. */
+  --components-button-secondary-pressed-content: var(--ice-900);
+  /* add (primary) fill: blue in light, ice in dark (Figma add component).
+     Code only: not a Figma variable yet. */
+  --components-add-primary:                 var(--blue-700);
+  /* discard button text: red/300 in light, red/200 in dark (Brett, 2026-11-25).
+     Code only: not a Figma variable yet. */
+  --components-button-discard:              var(--red-300);
+  /* activitySelection list chips: label, illustration and 1px border.
+     Code only (Brett, 2026-11-26). */
+  --components-activity-list:               var(--grey-700);
+  /* slider step dots: lightest ice that passes 3:1 on the track (Brett, 2026-11-26).
+     Code only. Light: ice/600 on blue/100 = 3.65:1. */
+  --components-slider-step:                 var(--ice-600);
+  /* slider fill and knob: blue/700 light (4.96:1 on blue/100); dark uses the
+     closest blue to brand that passes 3:1 on grey/700. Code only. */
+  --components-slider-fill:                 var(--blue-700);
+  /* placeholder text: lighter than typed text (text/primary), still 4.5:1
+     on surface/background (Brett, 2026-11-26). Code only. */
+  --components-placeholder:                 var(--grey-500); /* 4.54:1 on white */
+  /* text box border (journal screen). Figma draws a pale grey (~#B9B9B9, about
+     2:1) that fails the 3:1 needed for a form field's edge; grey/500 passes
+     (4.54:1). Code only (2026-11-26). */
+  --components-input-border:                var(--grey-500);
+  /* pausedHeader text on signal yellow: dark in both modes (8.54:1). Code only. */
+  --components-paused-header-text:          var(--grey-900);
+
+  /* gradient — progress rings and confirmation check.
+     The same stops are repeated in the shared SVG <linearGradient id="hh-gradient">. */
+  --gradient-stop-start: var(--blue-700);
+  --gradient-stop-mid:   var(--ice-200);
+  --gradient-stop-end:   var(--ice-100);
+  --gradient: linear-gradient(135deg,
+    var(--gradient-stop-start) 0%,
+    var(--gradient-stop-mid) 50%,
+    var(--gradient-stop-end) 100%);
+
+  /* focus ring — not in Figma; added in code */
+  --focus-ring-color: var(--border-brand);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* overlay backdrop — 25% black, from the overlay spec */
+  --backdrop: rgba(0, 0, 0, 0.25);
+
+  /* prototype shell — the page around the phone frame on desktop.
+     Not part of the app's design. White in light; in dark it follows
+     surface/background, like the design system site (Brett, 2026-12-02). */
+  --shell-background: var(--grey-50);
+  --shell-text:       var(--grey-700);
+  /* iPhone drawn around the desktop frame (shell.css): near-black glass and a
+     metal rim. The rim is lighter in dark so the phone stands off the page. */
+  --shell-device-bezel: var(--grey-900);
+  --shell-device-rim:   var(--grey-300);
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK MODE — semantic overrides only (screens are built in light mode)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --surface-brand:      var(--blue-600);
+  --surface-primary:    var(--grey-700);
+  --surface-contrast:   var(--ice-300);
+  --surface-background: var(--grey-900);
+
+  --text-primary:   var(--grey-100);
+  --text-contrast:  var(--grey-50);
+  --text-brand:     var(--ice-100);
+  --text-secondary: var(--ice-800); /* was ice/700: ice/800 passes on surface/contrast (Brett, 2026-11-25) */
+  --text-invert:    var(--blue-100);
+
+  --icon-brand:     var(--ice-100);
+  --icon-secondary: var(--ice-700);
+  --icon-invert:    var(--grey-700);
+  --icon-contrast:  var(--grey-100);
+  --icon-primary:   var(--ice-100);
+
+  --border-brand:     var(--blue-200);
+  --border-secondary: var(--ice-200);
+
+  --components-tags-default:             var(--grey-700);
+  --components-tags-selected:            var(--ice-400);
+  /* primary button looks the same in both modes (Brett, 2026-11-24) */
+  --components-button-brand:             var(--blue-700);
+  --components-button-brand-pressed:     var(--blue-800);
+  --components-button-secondary:         var(--grey-700);
+  --components-button-secondary-pressed: var(--ice-300);
+  --components-button-secondary-pressed-content: var(--ice-900);
+  --components-add-primary:              var(--ice-100);
+  --components-button-discard:           var(--red-200); /* red/300 fails on grey/900 (2.30:1) */
+  --components-activity-list:            var(--grey-100);
+  --components-slider-step:              var(--ice-300); /* on grey/700: 5.24:1 (ice/600 would fail) */
+  --components-slider-fill:              var(--blue-300); /* on grey/700: 3.09:1 (blue/600 was 1.29:1) */
+  --components-placeholder:              var(--grey-400); /* 5.12:1 on grey/900; dimmer than text/primary */
+  --components-input-border:             var(--grey-400); /* 5.12:1 on grey/900 */
+  --components-paused-header-text:       var(--grey-900); /* text/contrast (white) would be 1.80:1 on the yellow */
+
+  --shell-background: var(--grey-900);
+  --shell-text:       var(--grey-100);
+  --shell-device-rim:   var(--grey-600);
+}

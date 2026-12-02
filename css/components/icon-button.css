@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Icon button (code only — not a component in Figma yet)
+   A 24px icon with a 44×44 touch target. Used for the bell, close and back.
+   ========================================================================== */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-12);
+  color: var(--icon-contrast);
+}

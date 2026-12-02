@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Shell — the prototype's phone frame, Reset demo and screen switching.
+   Prototype only (index.html); the design system site doesn't use it.
+   ========================================================================== */
+
+/* ---- Page & phone frame ------------------------------------------------
+   Mobile: the app fills the screen.
+   Desktop (wider than a phone): the app sits centred in a 393×852 frame
+   (iPhone 16, matching the Figma frame)
+   on a neutral background, so it works when embedded in the portfolio.
+   ------------------------------------------------------------------------ */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Site switch (css/site-nav.css) and Dark mode (css/theme-switch.css),
+   laid out like the design system's top bar. On desktop the row sits above
+   the phone frame; on mobile the app fills the screen first, so the row
+   sits underneath, above Reset demo. */
+.shell-top {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8) var(--space-16);
+  padding: var(--space-8) var(--space-8) 0;
+}
+
+.phone {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0; /* body is a flex column: the app never squashes */
+  overflow: hidden;
+  background: var(--surface-background);
+}
+
+/* Reset demo — below the frame on desktop, below the
+   app on mobile. Outside the app, so it stays light whatever the app shows. */
+.shell-controls {
+  order: 3;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-16);
+  padding: var(--space-8);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  color: var(--shell-text);
+}
+
+@media (min-width: 480px) {
+  :root {
+    --device-bezel: 12px; /* black glass edge around the screen */
+    --device-edge: 15px;  /* bezel + 3px metal rim */
+    --device-radius: 48px;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    background: var(--shell-background);
+  }
+
+  .phone {
+    width: 393px;
+    height: 852px;
+    /* On short windows (e.g. a portfolio embed) the whole frame scales down
+       evenly, keeping the iPhone 16 proportions. --frame-scale is set by
+       js/app.js; zoom shrinks the layout too, so nothing overlaps. */
+    zoom: var(--frame-scale, 1);
+    flex-shrink: 0;
+    /* iPhone body (Brett, 2026-12-02): a generic drawn device, not Apple's
+       artwork. The bezel and rim are box-shadows, so the screen stays exactly
+       393×852 and nothing inside moves; the margin keeps room for them.
+       Corner radius 48 ≈ the iPhone 16 screen corners (55pt), snapped to the
+       4px grid. Desktop only: on a real phone the phone is the frame. */
+    margin: var(--device-edge);
+    border-radius: var(--device-radius);
+    box-shadow:
+      0 0 0 var(--device-bezel) var(--shell-device-bezel),
+      0 0 0 var(--device-edge) var(--shell-device-rim),
+      0 24px 48px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Dynamic Island: a black pill at the top of the screen, above every layer
+     of the app (sheets and modals included). It sits inside the status bar
+     room (--status-bar-space), so it never covers app content. */
+  .phone::after {
+    content: "";
+    position: absolute;
+    z-index: 100;
+    top: 11px;
+    left: 50%;
+    width: 124px;
+    height: 36px;
+    transform: translateX(-50%);
+    border-radius: var(--radius-pill);
+    background: var(--shell-device-bezel);
+    pointer-events: none;
+  }
+
+  .shell-controls { padding: 0; }
+  .shell-top { order: 0; padding: 0; }
+}
+
+.shell-controls button {
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Screens -----------------------------------------------------------
+   Every screen is a <section class="screen">; only the active one shows.
+   ------------------------------------------------------------------------ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--surface-background);
+}
+
+.screen[hidden] { display: none; }
+

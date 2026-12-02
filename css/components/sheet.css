@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Bottom sheet (code only — Figma draws it as the logProcess frame)
+   Slides up over 300ms ease-in; the 25% black backdrop fades in.
+   Reduced motion: no slide, fade only.
+   ========================================================================== */
+.sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-overlay);
+}
+.sheet-layer.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity var(--duration-overlay) var(--ease-overlay);
+}
+.sheet-layer.is-open .sheet-backdrop { opacity: 1; }
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: var(--space-16) var(--space-16) calc(var(--space-16) + env(safe-area-inset-bottom));
+  background: var(--surface-background);
+  border-radius: var(--radius-32) var(--radius-32) 0 0;
+  transform: translateY(100%);
+  /* closing: the reverse of ease-in */
+  transition: transform var(--duration-overlay) ease-out;
+}
+.sheet-layer.is-open .sheet {
+  transform: translateY(0);
+  transition-timing-function: var(--ease-overlay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet-layer.is-open .sheet {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--duration-overlay) linear;
+  }
+  .sheet-layer.is-open .sheet { opacity: 1; }
+}

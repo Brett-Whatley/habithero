@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Screens — layout specific to one screen. Semantic tokens only.
+   ========================================================================== */
+
+/* ---- Homepage (Figma: homepage) ------------------------------------------ */
+.screen--home { overflow: hidden; } /* only the content area scrolls */
+
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none; /* phone-style: no desktop scrollbar inside the frame */
+}
+.home-content::-webkit-scrollbar { display: none; }
+
+/* Habit Points */
+.home-points {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  padding: var(--space-16) 0;
+}
+.home-points__title { color: var(--text-primary); }
+
+/* This week */
+.home-week,
+.home-today {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0 var(--space-24) var(--space-32);
+}
+.home-today { padding-bottom: var(--space-20); }
+.home-week__title,
+.home-today__title { color: var(--text-primary); }
+
+/* ---- Record setup (Figma: record1) ----------------------------------------
+   Measured from Brett's record screenshot at 70% (2026-11-26), to confirm:
+   title → dropdown 32, dropdown → Sync Device 24, Sync Device → timer 56,
+   Start 16 from the sides and 32 from the bottom. The dropdown stretches to
+   the full width here (the component is 224 wide). */
+.record-setup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-24) var(--space-16) max(var(--space-32), env(safe-area-inset-bottom));
+}
+.record-setup__choose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  width: 100%;
+}
+.record-setup .activity-selection { width: 100%; }
+.record-setup__sync { width: auto; }
+.record-setup .live-stats { margin-top: var(--space-56); }
+.record-setup__start { margin-top: auto; }
+
+/* ---- Recording (Figma: record2) --------------------------------------------
+   No header: the live stats start 16 under the status bar (Figma: 60 from the
+   top) and Pause sits where Start was (16 from the sides, 32 from the bottom). */
+.recording {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--status-bar-space) + var(--space-16)) var(--space-16)
+           max(var(--space-32), env(safe-area-inset-bottom));
+}
+.recording__pause { margin-top: auto; }
+
+/* ---- Stopped (Figma: record3 → record4) ------------------------------------
+   pausedHeader on top (slides in with .paused-header--enter), then distance
+   and pace. In record3 distance starts ~8 under the yellow (estimate).
+   Resume (secondary, filled play) and Finish (brand, flag) as in record4.
+   Figma has no gap between them; Brett prefers 16 (2026-11-26). */
+.screen--stopped .paused-header__label { margin: 0; } /* it's the page's <h1> */
+.screen--stopped .paused-header__label:focus { outline: none; } /* focused for screen readers only */
+.stopped {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-16) max(var(--space-32), env(safe-area-inset-bottom));
+}
+.stopped__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ---- Log details (Figma: logActivity / completedActivity) ----------------
+   Measured from Brett's screenshot at 69% (2026-11-26): 16 between the
+   chips, the stats group, each slider card, Discard and Add; 8 between the
+   stat rows and the Journal card; 16 from the sides. The header stays put and
+   the form scrolls under it (the Figma frame is 1114 tall). */
+.screen--log-details { overflow: hidden; }
+.log-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) max(var(--space-32), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.log-details::-webkit-scrollbar { display: none; }
+.log-details > * { flex-shrink: 0; }
+.log-details__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ---- Journal (Figma: journal) ---------------------------------------------
+   Measured from Brett's screenshot at 70% (2026-11-26), to confirm: text box
+   168 tall, 16 from the sides; group title body/medium; 8 under the title, 8
+   between tags (both ways) and before the +; 24 between groups. The + is
+   drawn 48 in Figma (the add component is 56). */
+.screen--journal { overflow: hidden; }
+.journal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) max(var(--space-32), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.journal::-webkit-scrollbar { display: none; }
+.journal > * { flex-shrink: 0; }
+.journal__text {
+  display: block;
+  width: 100%;
+  height: 168px;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--components-input-border); /* Figma's pale grey fails 3:1 */
+  border-radius: var(--radius-12);
+  background: var(--surface-background);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+  resize: none;
+}
+.journal__text::placeholder { color: var(--components-placeholder); opacity: 1; }
+.journal__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-bottom: var(--space-8); /* + shadow room before Add */
+}
+.journal-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.journal-group__title {
+  padding: 0;
+  color: var(--text-contrast);
+  font-size: var(--body-medium-size);  /* body/medium 20/30 */
+  line-height: var(--body-medium-line);
+  font-weight: 400; /* Figma shows it Regular; Medium looks too bold in the browser, as with the stat cards */
+}
+.journal-group__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.journal-group .fab { width: 48px; height: 48px; } /* Figma: 48 here */
+.journal-group__new {
+  /* the text field the + opens: shaped like a tag so the new tag appears in place */
+  width: 128px;
+  height: 34px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--components-input-border);
+  border-radius: var(--radius-12);
+  background: var(--surface-background);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--weight-medium);
+}
+.journal-group__new::placeholder { color: var(--components-placeholder); opacity: 1; }
+
+/* ---- Log process overlay (Figma: logProcess) ----------------------------- */
+.log-record {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16); /* Figma: 18, snapped to the 4px grid */
+}
+.log-record__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.log-record__header .icon-button { margin-right: -10px; } /* 24px icon flush right, 44px target */
+.log-title { color: var(--text-contrast); }
+.log-subtitle { color: var(--text-primary); }
+
+.log-manual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.log-recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}

@@ -1,0 +1,190 @@
+{
+  "surface": {
+    "brand": {
+      "$type": "color",
+      "$value": "{blue.600}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{grey.700}"
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{ice.300}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{grey.900}"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{grey.100}"
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{grey.50}"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{ice.100}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{ice.800}",
+      "$description": "Changed 2026-11-25: ice/800 in both modes (was ice/700) so the completed day pill passes AA."
+    },
+    "invert": {
+      "$type": "color",
+      "$value": "{blue.100}"
+    }
+  },
+  "icon": {
+    "brand": {
+      "$type": "color",
+      "$value": "{ice.100}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{ice.700}"
+    },
+    "invert": {
+      "$type": "color",
+      "$value": "{grey.700}"
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{grey.100}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{ice.100}",
+      "$description": "Light blue/700, dark ice/100 (confirmed 2026-11-26)."
+    }
+  },
+  "border": {
+    "brand": {
+      "$type": "color",
+      "$value": "{blue.200}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{ice.200}"
+    }
+  },
+  "func": {
+    "error": {
+      "background": {
+        "$type": "color",
+        "$value": "{red.100}"
+      },
+      "contrast": {
+        "$type": "color",
+        "$value": "{red.300}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{red.400}"
+      }
+    },
+    "positive": {
+      "background": {
+        "$type": "color",
+        "$value": "{green.100}"
+      },
+      "contrast": {
+        "$type": "color",
+        "$value": "{green.300}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{green.400}"
+      }
+    },
+    "signal": {
+      "background": {
+        "$type": "color",
+        "$value": "{yellow.100}"
+      },
+      "contrast": {
+        "$type": "color",
+        "$value": "{yellow.300}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{yellow.400}"
+      }
+    }
+  },
+  "components": {
+    "tags-default": {
+      "$type": "color",
+      "$value": "{grey.700}"
+    },
+    "tags-selected": {
+      "$type": "color",
+      "$value": "{ice.400}"
+    },
+    "button": {
+      "brand": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "Identical in both modes (2026-11-24)."
+      },
+      "brand-pressed": {
+        "$type": "color",
+        "$value": "{blue.800}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{grey.700}"
+      },
+      "secondary-pressed": {
+        "$type": "color",
+        "$value": "{ice.300}",
+        "$description": "ice/300 (was ice/400) so ice/900 content passes AA (6.94:1)."
+      },
+      "secondary-pressed-content": {
+        "$type": "color",
+        "$value": "{ice.900}",
+        "$description": "Code only: text, icon and border of pressed secondary button, selected tag and selected activity chip."
+      }
+    },
+    "add-primary": {
+      "$type": "color",
+      "$value": "{ice.100}",
+      "$description": "Code only: add button Primary fill."
+    },
+    "button-discard": {
+      "$type": "color",
+      "$value": "{red.200}",
+      "$description": "Code only: discard text. red/200 in dark (red/300 is 2.30:1 on grey/900)."
+    },
+    "activity-list": {
+      "$type": "color",
+      "$value": "{grey.100}",
+      "$description": "Code only: activitySelection list chip label, illustration and border."
+    },
+    "slider-step": {
+      "$type": "color",
+      "$value": "{ice.300}",
+      "$description": "Code only: slider step dots, lightest ice that passes 3:1 on the track."
+    },
+    "slider-fill": {
+      "$type": "color",
+      "$value": "{blue.300}",
+      "$description": "Code only: slider fill and knob. Dark blue/300 (3.09:1); blue/600 was 1.29:1."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{grey.400}",
+      "$description": "Code only: placeholder text, lightest grey that passes 4.5:1."
+    },
+    "paused-header-text": {
+      "$type": "color",
+      "$value": "{grey.900}",
+      "$description": "Code only: text on the signal-yellow pausedHeader, dark in both modes (8.54:1)."
+    }
+  }
+}

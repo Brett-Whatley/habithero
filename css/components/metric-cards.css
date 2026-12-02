@@ -1,0 +1,38 @@
+/* ==========================================================================
+   metricCards / dailyMet (Figma)
+   A stat card: title, drag (grid) icon, value and a dailyRings ring.
+   ========================================================================== */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  height: 136px;
+  background: var(--surface-primary);
+  border-radius: var(--radius-20);
+  color: var(--text-contrast);
+}
+.stat-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 var(--space-8);
+}
+.stat-card__title {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line);
+  font-weight: 400; /* Figma renders it at the value's Regular weight; Medium looked
+                       too bold in the browser (Brett, 2026-11-26) */
+}
+.stat-card__header .icon { color: var(--icon-contrast); }
+.stat-card__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-8);
+}
+.stat-card__value {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line);
+  font-weight: 400; /* Figma: SF Pro Regular — differs from the "all medium" rule */
+}
+.stat-card .ring__content { color: var(--icon-contrast); }
