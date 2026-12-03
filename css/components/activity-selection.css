@@ -69,7 +69,7 @@
 
 /* list items: activity chips as isSelected = false (1px border in the label
    colour), left aligned, with a softer label colour. The thinner border sets them apart from the
-   2px trigger showing the chosen activity (Brett, 2026-11-26). */
+   2px trigger showing the chosen activity. */
 .activity-selection__list .activity-row {
   justify-content: flex-start;
   flex-shrink: 0;

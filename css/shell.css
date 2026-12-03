@@ -16,10 +16,9 @@ body {
   min-height: 100dvh;
 }
 
-/* Site switch (css/site-nav.css) and Dark mode (css/theme-switch.css),
-   laid out like the design system's top bar. On desktop the row sits above
-   the phone frame; on mobile the app fills the screen first, so the row
-   sits underneath, above Reset demo. */
+/* Dark mode (css/theme-switch.css). On desktop it sits above the phone
+   frame; on mobile the app fills the screen first, so it sits underneath,
+   above Reset demo. */
 .shell-top {
   order: 2;
   display: flex;
@@ -78,7 +77,7 @@ body {
        js/app.js; zoom shrinks the layout too, so nothing overlaps. */
     zoom: var(--frame-scale, 1);
     flex-shrink: 0;
-    /* iPhone body (Brett, 2026-12-02): a generic drawn device, not Apple's
+    /* iPhone body: a generic drawn device, not Apple's
        artwork. The bezel and rim are box-shadows, so the screen stays exactly
        393×852 and nothing inside moves; the margin keeps room for them.
        Corner radius 48 ≈ the iPhone 16 screen corners (55pt), snapped to the

@@ -50,8 +50,7 @@ window.HH = window.HH || {};
     });
 
   // ---- Light / dark switch (above the phone, like the design system's) ----
-  // Switches the whole page, like the design system site (Brett, 2026-12-02;
-  // until then only the app switched and the page stayed white). A toggle button:
+  // Switches the whole page, like the design system site. A toggle button:
   // aria-pressed says whether dark mode is on (css/theme-switch.css).
   // Reset demo leaves it alone: it's a viewing choice, not demo data.
   const root = document.documentElement;
@@ -68,9 +67,9 @@ window.HH = window.HH || {};
 
   // ---- Desktop frame scaling ---------------------------------------------
   // Fit the 393×852 frame (plus page padding and the Reset link) into the
-  // window without distorting it, with the site switch above it. Mobile (under 480px wide) is full-screen.
+  // window without distorting it, with Dark mode above it. Mobile (under 480px wide) is full-screen.
   const FRAME = { w: 393 + 30, h: 852 + 30 }; // screen + the drawn iPhone edge (shell.css)
-  const ROOM = { x: 48, y: 48 + 44 + 16 + 16 + 44 }; // page padding, site switch, gaps, Reset link
+  const ROOM = { x: 48, y: 48 + 44 + 16 + 16 + 44 }; // page padding, Dark mode, gaps, Reset link
   function fitFrame() {
     const scale = innerWidth < 480 ? 1 : Math.min(
       1,

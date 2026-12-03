@@ -5,7 +5,7 @@
    Fires "activitychange" on the element: e.detail.value = "swim".
    Arrow keys move the choice (native radio buttons); the chosen chip
    scrolls into view. All ten activities, in the same order as the
-   activitySelection dropdown (Brett). Needs js/activities.js loaded first.
+   activitySelection dropdown. Needs js/activities.js loaded first.
    ========================================================================== */
 
 window.HH = window.HH || {};

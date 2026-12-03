@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modals / discardWarning (Figma: modals). Built from Brett's screenshot
+   modals / discardWarning (Figma: modals). Built from Figma screenshots
    (2026-11-26), no Figma read. "Pop-up or dialog box that sits over the main
    screen and requires user interaction before returning to the page."
 
@@ -20,7 +20,7 @@
        </div>
      </div>
 
-   Confirmed by Brett: padding 20 vertical / 16 horizontal; alert icon 66
+   Spec: padding 20 vertical / 16 horizontal; alert icon 66
    (an exception to the 4px grid) in func/signal/contrast, decorative; gaps
    24 / 8 / 40; title body/large, message body/base. Card 358 wide, radius 32.
    ========================================================================== */
@@ -54,7 +54,7 @@
   flex-direction: column;
   align-items: center;
   width: min(358px, 100%);
-  padding: var(--space-20) var(--space-16); /* Brett: 20 vertical, 16 horizontal */
+  padding: var(--space-20) var(--space-16); /* 20 vertical, 16 horizontal */
   background: var(--surface-background);
   border-radius: var(--radius-32);
   text-align: center;
@@ -66,7 +66,7 @@
 .modal-layer.is-open .modal { opacity: 1; transform: none; }
 
 .modal__icon {
-  width: 66px;  /* Brett: 66, an exception to the 4px grid for this modal */
+  width: 66px;  /* 66: an exception to the 4px grid for this modal */
   height: 66px;
   color: var(--func-signal-contrast);
 }

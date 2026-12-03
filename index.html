@@ -22,20 +22,14 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/shell.css">
-  <link rel="stylesheet" href="css/site-nav.css">
   <link rel="stylesheet" href="css/theme-switch.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/screens.css">
 </head>
 <body>
 
-  <!-- Outside the app: switch between the two views of the case study, and
-       the light/dark switch (same as the design system's top bar) -->
+  <!-- Outside the app: the light/dark switch (same as the design system's) -->
   <div class="shell-top">
-    <nav class="site-nav" aria-label="HabitHero case study">
-      <a class="site-nav__tab" href="index.html" aria-current="page">Prototype</a>
-      <a class="site-nav__tab" href="design-system/index.html">Design system</a>
-    </nav>
     <button type="button" class="theme-switch" data-action="toggle-theme" aria-pressed="false">
       <span class="theme-switch__track" aria-hidden="true"></span>
       Dark mode
@@ -400,7 +394,6 @@
     <button type="button" data-action="reset-demo">Reset demo</button>
   </div>
 
-  <script src="js/site-nav.js"></script>
   <script src="js/state.js"></script>
   <script src="js/timer.js"></script>
   <script src="js/progress-ring.js"></script>

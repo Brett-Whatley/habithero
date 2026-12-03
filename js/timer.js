@@ -12,7 +12,7 @@ HH.timer = (function () {
   const SIMULATED_KM_PER_HOUR = 10;
 
   // Prototype only: the clock runs at 4× real time so a short demo recording
-  // still gives sensible numbers on log details (Brett, 2026-11-26: was 2×).
+  // still gives sensible numbers on log details (was 2×).
   // Distance follows the sped-up time, so pace still reads 6'00".
   // Set to 1 for real time.
   const SPEED = 4;

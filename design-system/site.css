@@ -30,13 +30,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
 }
 .ds-topbar img { width: 32px; height: 32px; }
 .ds-topbar__title { flex: 1; color: var(--text-contrast); }
-/* Prototype | Design system switch (css/site-nav.css). On narrow screens it
-   moves to its own full-width row under the logo, title and theme switch. */
+/* Narrow screens: tighter padding so the logo, title and theme switch fit
+   on one row. */
 @media (max-width: 640px) {
-  html { scroll-padding-top: 136px; } /* the top bar is two rows here */
-  .ds-topbar { flex-wrap: wrap; height: auto; padding-block: var(--space-8); row-gap: var(--space-8); }
-  .ds-topbar .site-nav { order: 3; display: flex; width: 100%; }
-  .ds-topbar .site-nav__tab { flex: 1; }
+  .ds-topbar { padding: 0 var(--space-16); }
 }
 
 /* ---- Layout ------------------------------------------------------------ */
@@ -46,7 +43,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
   max-width: 1200px;
   margin: 0 auto;
 }
-/* The menu sits on its own surface/primary panel (Brett, 2026-12-02),
+/* The menu sits on its own surface/primary panel,
    inset from the page edges and rounded like a sheet. Hover and the current
    link use surface/background so they still show on the panel. */
 .ds-nav {

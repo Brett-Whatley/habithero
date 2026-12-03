@@ -20,7 +20,7 @@
   padding: 0 var(--space-12);
   border-radius: var(--radius-pill);
   color: var(--text-contrast);
-  font-size: var(--body-base-size); /* same text as the site switch beside it */
+  font-size: var(--body-base-size);
   line-height: var(--body-base-line);
   font-weight: var(--weight-medium);
 }

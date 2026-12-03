@@ -3,8 +3,7 @@
 
    "How did it go?" text plus tag groups. Tags are the tag component (a label
    around a checkbox). Each group's + (add, Secondary) opens a small text
-   field; Enter or leaving the field saves it as a new tag, already selected
-   (Brett, 2026-11-26). Esc or an empty field cancels.
+   field; Enter or leaving the field saves it as a new tag, already selected. Esc or an empty field cancels.
    Add saves the text and selected tags to the draft and shows them on the
    Journal card on log details (which only previews them);
    Back returns without saving.

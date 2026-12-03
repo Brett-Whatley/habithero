@@ -85,7 +85,7 @@
   /* status bar room (code only). Figma draws a 44px 9:41 bar at the top of
      each screen; code draws no fake bar but keeps its space, or the phone's
      real safe area if that is taller. Headers add their own padding below it.
-     (Brett, 2026-11-26: the header needed room for the time and battery.) */
+     (The header needs room for the time and battery.) */
   --status-bar-space: max(44px, env(safe-area-inset-top));
 
   /* radius */
@@ -148,7 +148,7 @@
   --icon-secondary: var(--ice-700);
   --icon-invert:    var(--blue-100);
   --icon-contrast:  var(--grey-900);
-  --icon-primary:   var(--blue-700); /* new in Figma (confirmed by Brett 2026-11-26) */
+  --icon-primary:   var(--blue-700); /* new in Figma */
 
   /* border */
   --border-brand:     var(--blue-800);
@@ -178,20 +178,20 @@
   /* add (primary) fill: blue in light, ice in dark (Figma add component).
      Code only: not a Figma variable yet. */
   --components-add-primary:                 var(--blue-700);
-  /* discard button text: red/300 in light, red/200 in dark (Brett, 2026-11-25).
+  /* discard button text: red/300 in light, red/200 in dark.
      Code only: not a Figma variable yet. */
   --components-button-discard:              var(--red-300);
   /* activitySelection list chips: label, illustration and 1px border.
-     Code only (Brett, 2026-11-26). */
+     Code only. */
   --components-activity-list:               var(--grey-700);
-  /* slider step dots: lightest ice that passes 3:1 on the track (Brett, 2026-11-26).
+  /* slider step dots: lightest ice that passes 3:1 on the track.
      Code only. Light: ice/600 on blue/100 = 3.65:1. */
   --components-slider-step:                 var(--ice-600);
   /* slider fill and knob: blue/700 light (4.96:1 on blue/100); dark uses the
      closest blue to brand that passes 3:1 on grey/700. Code only. */
   --components-slider-fill:                 var(--blue-700);
   /* placeholder text: lighter than typed text (text/primary), still 4.5:1
-     on surface/background (Brett, 2026-11-26). Code only. */
+     on surface/background. Code only. */
   --components-placeholder:                 var(--grey-500); /* 4.54:1 on white */
   /* text box border (journal screen). Figma draws a pale grey (~#B9B9B9, about
      2:1) that fails the 3:1 needed for a form field's edge; grey/500 passes
@@ -220,7 +220,7 @@
 
   /* prototype shell — the page around the phone frame on desktop.
      Not part of the app's design. White in light; in dark it follows
-     surface/background, like the design system site (Brett, 2026-12-02). */
+     surface/background, like the design system site. */
   --shell-background: var(--grey-50);
   --shell-text:       var(--grey-700);
   /* iPhone drawn around the desktop frame (shell.css): near-black glass and a
@@ -241,7 +241,7 @@
   --text-primary:   var(--grey-100);
   --text-contrast:  var(--grey-50);
   --text-brand:     var(--ice-100);
-  --text-secondary: var(--ice-800); /* was ice/700: ice/800 passes on surface/contrast (Brett, 2026-11-25) */
+  --text-secondary: var(--ice-800); /* was ice/700: ice/800 passes on surface/contrast */
   --text-invert:    var(--blue-100);
 
   --icon-brand:     var(--ice-100);
@@ -255,7 +255,7 @@
 
   --components-tags-default:             var(--grey-700);
   --components-tags-selected:            var(--ice-400);
-  /* primary button looks the same in both modes (Brett, 2026-11-24) */
+  /* primary button looks the same in both modes */
   --components-button-brand:             var(--blue-700);
   --components-button-brand-pressed:     var(--blue-800);
   --components-button-secondary:         var(--grey-700);

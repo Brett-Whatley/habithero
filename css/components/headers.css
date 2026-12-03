@@ -28,7 +28,7 @@
 
 /* ==========================================================================
    headers / header (Figma). Back button and centred title, used on record
-   setup, log details (Activity) and journal. Built from Brett's screenshot
+   setup, log details (Activity) and journal. Built from Figma screenshots
    of the log activity screen (2026-11-26), no Figma read.
 
      <header class="header">
@@ -38,7 +38,7 @@
        <h1 class="header__title heading-1" tabindex="-1">Activity</h1>
      </header>
 
-   Confirmed by Brett: title heading/1, text/contrast; chevron 24px from the
+   Spec: title heading/1, text/contrast; chevron 24px from the
    edge. No fill or shadow. Top padding: status bar space + 16.
    ========================================================================== */
 .header {

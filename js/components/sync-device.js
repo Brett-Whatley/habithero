@@ -12,7 +12,7 @@
 
    Once synced, the device's card in the list (and the Connected card) reads
    "Synced today, HH:MM" with the real time it was synced, and the list card
-   drops its raised look to match the other synced device (Brett, 2026-11-26).
+   drops its raised look to match the other synced device.
    It stays tappable, so it reopens Connected.
    ========================================================================== */
 

@@ -3,8 +3,7 @@
 
    Reached two ways (the draft's "source"):
    - record: Finish on the stopped screen. The rows come filled with the
-     recording's values, simulated where the recording can't measure them
-     (Brett, 2026-11-26): active zone mins and calories scale with the time,
+     recording's values, simulated where the recording can't measure them: active zone mins and calories scale with the time,
      at Figma's demo rate (30 min → 25 mins, 330 cal).
    - manual: Run / Swim / Cycle in the + overlay. The rows start empty and you
      type into them.
@@ -53,7 +52,7 @@ window.HH = window.HH || {};
     form.querySelector('[data-journal-preview]').textContent = '';
     form.querySelector('[data-journal-tags]').innerHTML = '';
     if (HH.journal) HH.journal.reset(); // fresh tag groups for a new activity
-    sliders.forEach((s) => { s.input.value = 0; s.update(); }); // Effort and Feel start empty (Brett)
+    sliders.forEach((s) => { s.input.value = 0; s.update(); }); // Effort and Feel start empty
     selectActivity(draft.activity || 'run');
     form.scrollTop = 0;
   }

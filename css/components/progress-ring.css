@@ -7,7 +7,7 @@
 .ring svg { display: block; }
 .ring__track { stroke: var(--surface-primary); }
 .ring__arc   { stroke: url(#hh-ring-gradient); }
-.ring__core  { fill: var(--surface-primary); } /* dailyRings centre = the card colour, as in Figma (Brett, 2026-11-26) */
+.ring__core  { fill: var(--surface-primary); } /* dailyRings centre = the card colour, as in Figma */
 .ring__content {
   position: absolute;
   inset: 0;

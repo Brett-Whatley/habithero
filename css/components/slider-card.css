@@ -1,6 +1,6 @@
 /* ==========================================================================
    sliderCard (Figma: sliderCard — Default). "Used on the activity logging page."
-   Built from Brett's screenshot (2026-11-26), no Figma read.
+   Built from Figma screenshots.
 
    Title, a row of three scale labels, and a slider. The title is a real
    <label> for the slider; the scale labels are visual only (the slider
@@ -13,13 +13,12 @@
      </div>
 
    Figma → code: 277 × 116 hugging; padding 16, radius 20, surface/primary.
-   Title heading/4; scale caption/2. Gap title → scale raised from 4 to 12
-   (Brett), so the card is 124 tall. Slider track is surface/background.
+   Title heading/4; scale caption/2. Gap title → scale raised from 4 to 12, so the card is 124 tall. Slider track is surface/background.
    ========================================================================== */
 .slider-card {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-12); /* title → scale: 12 (Brett, 2026-11-26) */
+  gap: var(--space-12); /* title → scale: 12 */
   padding: var(--space-16);
   background: var(--surface-primary);
   border-radius: var(--radius-20);
@@ -30,7 +29,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--text-primary);
-  font-size: var(--caption-size);   /* caption/2 (confirmed by Brett) */
+  font-size: var(--caption-size);   /* caption/2 */
   line-height: var(--caption-line);
   font-weight: var(--weight-medium);
 }

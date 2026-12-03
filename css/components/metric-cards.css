@@ -21,7 +21,7 @@
   font-size: var(--body-medium-size);
   line-height: var(--body-medium-line);
   font-weight: 400; /* Figma renders it at the value's Regular weight; Medium looked
-                       too bold in the browser (Brett, 2026-11-26) */
+                       too bold in the browser */
 }
 .stat-card__header .icon { color: var(--icon-contrast); }
 .stat-card__body {

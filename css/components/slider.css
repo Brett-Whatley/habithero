@@ -1,7 +1,7 @@
 /* ==========================================================================
    slider (Figma: slider — state = empty, moderate, full)
    "Slider with an actionable drag to choose between three variant states."
-   Built from Brett's screenshot (2026-11-26), no Figma read.
+   Built from Figma screenshots.
 
    A native range input snapped to 3 steps (0 / 1 / 2), so drag, tap,
    arrow keys and screen readers all work. js/components/slider.js keeps

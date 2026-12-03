@@ -1,14 +1,13 @@
 /* ==========================================================================
    activitySelect (Figma: activitySelect)
    "Horizontal scroll to switch between activities, set by the activity the
-   user selected." Built from Brett's screenshots (2026-11-26), no Figma read.
+   user selected." Built from Figma screenshots.
 
    A row of activity chips (activity.css) that scrolls sideways. One can be
    selected (radio inputs), and the chosen one scrolls into view.
    Behaviour: js/components/activity-select.js.
 
-   Figma → code: chips hug their label (illustration 20 + body/base); gap 8
-   (Brett). All ten activities, same order as the dropdown. The row has a little padding so the chips'
+   Figma → code: chips hug their label (illustration 20 + body/base); gap 8. All ten activities, same order as the dropdown. The row has a little padding so the chips'
    shadows, tap areas and focus rings aren't cut off by the scroll edge.
    ========================================================================== */
 .activity-select {

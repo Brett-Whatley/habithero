@@ -1,6 +1,6 @@
 /* ==========================================================================
    syncDevice / syncConnected (Figma: sync › syncDevice, syncConnected).
-   Built from Brett's screenshot (2026-11-26), no Figma read; values measured
+   Built from Figma screenshots; values measured
    from the screenshot at 107% zoom. Opens from Sync Device on record setup.
    Behaviour: js/components/sync-device.js.
 
@@ -36,13 +36,13 @@
      Title heading/3 (24/36), text/contrast, centred, straight under the bar.
    - Card: 358 wide, radius 12, padding 12 vertical / 16 sides; name
      body/medium (20/30) + status body/base (16/24), 4 apart → 82 tall.
-     Icon 24px in icon/brand (Figma drew 32; the set has 16 and 24, so Brett
+     Icon 24px in icon/brand (Figma drew 32; the set has 16 and 24, so code
      chose 24). Connected card adds a caption ("100%", battery) 12 under
      the icon in text/brand → 86 tall.
    - The card you can tap (Apple Watch · Sync) has elevation 4; the current
      phone has none. After syncing, the card reads "Synced today, HH:MM"
-     (the real time) and goes flat like the phone (Brett, 2026-11-26).
-   - Title heading/3 and battery caption/2 confirmed by Brett.
+     (the real time) and goes flat like the phone.
+   - Title heading/3; battery caption/2.
    - Off-token colours in Figma, mapped to tokens: card fill #E6E9FD →
      surface/primary; name and title #000 → text/contrast; status
      #3C3C3C → text/primary.
@@ -52,7 +52,7 @@
 .sync-sheet {
   gap: var(--space-24);
   padding: var(--space-20) var(--space-16) calc(var(--space-20) + env(safe-area-inset-bottom));
-  border-radius: var(--radius-32); /* Figma drew 40; Brett: use radius-32 (2026-11-26) */
+  border-radius: var(--radius-32); /* Figma drew 40; code uses radius-32 */
 }
 .sync-sheet__view {
   display: flex;
@@ -136,7 +136,7 @@
   padding-block: var(--space-4);
 }
 .sync-card__icon {
-  width: 24px;  /* Figma drew 32; Brett: use the 24px icon size (2026-11-26) */
+  width: 24px;  /* Figma drew 32; code uses the 24px icon size */
   height: 24px;
   color: var(--icon-brand);
 }

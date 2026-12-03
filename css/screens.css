@@ -39,7 +39,7 @@
 .home-today__title { color: var(--text-primary); }
 
 /* ---- Record setup (Figma: record1) ----------------------------------------
-   Measured from Brett's record screenshot at 70% (2026-11-26), to confirm:
+   Measured from the Figma record screenshot:
    title → dropdown 32, dropdown → Sync Device 24, Sync Device → timer 56,
    Start 16 from the sides and 32 from the bottom. The dropdown stretches to
    the full width here (the component is 224 wide). */
@@ -79,7 +79,7 @@
    pausedHeader on top (slides in with .paused-header--enter), then distance
    and pace. In record3 distance starts ~8 under the yellow (estimate).
    Resume (secondary, filled play) and Finish (brand, flag) as in record4.
-   Figma has no gap between them; Brett prefers 16 (2026-11-26). */
+   Figma has no gap between them; code uses 16. */
 .screen--stopped .paused-header__label { margin: 0; } /* it's the page's <h1> */
 .screen--stopped .paused-header__label:focus { outline: none; } /* focused for screen readers only */
 .stopped {
@@ -98,7 +98,7 @@
 }
 
 /* ---- Log details (Figma: logActivity / completedActivity) ----------------
-   Measured from Brett's screenshot at 69% (2026-11-26): 16 between the
+   Measured from the Figma screenshot: 16 between the
    chips, the stats group, each slider card, Discard and Add; 8 between the
    stat rows and the Journal card; 16 from the sides. The header stays put and
    the form scrolls under it (the Figma frame is 1114 tall). */
@@ -122,7 +122,7 @@
 }
 
 /* ---- Journal (Figma: journal) ---------------------------------------------
-   Measured from Brett's screenshot at 70% (2026-11-26), to confirm: text box
+   Measured from the Figma screenshot: text box
    168 tall, 16 from the sides; group title body/medium; 8 under the title, 8
    between tags (both ways) and before the +; 24 between groups. The + is
    drawn 48 in Figma (the add component is 56). */
