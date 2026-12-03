@@ -15,6 +15,11 @@
     "background": {
       "$type": "color",
       "$value": "{grey.50}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{grey.200}",
+      "$description": "Progress ring tracks."
     }
   },
   "text": {
@@ -41,10 +46,6 @@
     }
   },
   "icon": {
-    "brand": {
-      "$type": "color",
-      "$value": "{blue.700}"
-    },
     "secondary": {
       "$type": "color",
       "$value": "{ice.700}"
@@ -67,6 +68,11 @@
     "brand": {
       "$type": "color",
       "$value": "{blue.800}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{blue.800}",
+      "$description": "Keyboard focus ring."
     },
     "secondary": {
       "$type": "color",
@@ -118,14 +124,6 @@
     }
   },
   "components": {
-    "tags-default": {
-      "$type": "color",
-      "$value": "{blue.100}"
-    },
-    "tags-selected": {
-      "$type": "color",
-      "$value": "{ice.400}"
-    },
     "button": {
       "brand": {
         "$type": "color",

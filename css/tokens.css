@@ -135,6 +135,7 @@
   --surface-primary:    var(--blue-100);
   --surface-contrast:   var(--ice-300);
   --surface-background: var(--grey-50);
+  --surface-track:      var(--grey-200); /* progress ring tracks */
 
   /* text */
   --text-primary:   var(--grey-700);
@@ -144,14 +145,14 @@
   --text-invert:    var(--blue-100);
 
   /* icon */
-  --icon-brand:     var(--blue-700);
   --icon-secondary: var(--ice-700);
   --icon-invert:    var(--blue-100);
   --icon-contrast:  var(--grey-900);
-  --icon-primary:   var(--blue-700); /* new in Figma */
+  --icon-primary:   var(--blue-700);
 
   /* border */
   --border-brand:     var(--blue-800);
+  --border-focus:     var(--blue-800);
   --border-secondary: var(--ice-800);
 
   /* functional — same in both modes */
@@ -166,8 +167,6 @@
   --func-signal-border:       var(--yellow-400);
 
   /* components */
-  --components-tags-default:                var(--blue-100);
-  --components-tags-selected:               var(--ice-400);
   --components-button-brand:                var(--blue-700);
   --components-button-brand-pressed:        var(--blue-800);
   --components-button-secondary:            var(--blue-100);
@@ -210,8 +209,8 @@
     var(--gradient-stop-mid) 50%,
     var(--gradient-stop-end) 100%);
 
-  /* focus ring — not in Figma; added in code */
-  --focus-ring-color: var(--border-brand);
+  /* focus ring */
+  --focus-ring-color: var(--border-focus);
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
@@ -237,6 +236,7 @@
   --surface-primary:    var(--grey-700);
   --surface-contrast:   var(--ice-300);
   --surface-background: var(--grey-900);
+  --surface-track:      var(--grey-600); /* one step lighter than the grey/700 cards */
 
   --text-primary:   var(--grey-100);
   --text-contrast:  var(--grey-50);
@@ -244,17 +244,15 @@
   --text-secondary: var(--ice-800); /* was ice/700: ice/800 passes on surface/contrast */
   --text-invert:    var(--blue-100);
 
-  --icon-brand:     var(--ice-100);
   --icon-secondary: var(--ice-700);
   --icon-invert:    var(--grey-700);
   --icon-contrast:  var(--grey-100);
   --icon-primary:   var(--ice-100);
 
   --border-brand:     var(--blue-200);
+  --border-focus:     var(--blue-200);
   --border-secondary: var(--ice-200);
 
-  --components-tags-default:             var(--grey-700);
-  --components-tags-selected:            var(--ice-400);
   /* primary button looks the same in both modes */
   --components-button-brand:             var(--blue-700);
   --components-button-brand-pressed:     var(--blue-800);

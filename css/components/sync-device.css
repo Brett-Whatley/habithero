@@ -36,7 +36,7 @@
      Title heading/3 (24/36), text/contrast, centred, straight under the bar.
    - Card: 358 wide, radius 12, padding 12 vertical / 16 sides; name
      body/medium (20/30) + status body/base (16/24), 4 apart → 82 tall.
-     Icon 24px in icon/brand (Figma drew 32; the set has 16 and 24, so code
+     Icon 24px in icon/primary (Figma drew 32; the set has 16 and 24, so code
      chose 24). Connected card adds a caption ("100%", battery) 12 under
      the icon in text/brand → 86 tall.
    - The card you can tap (Apple Watch · Sync) has elevation 4; the current
@@ -138,7 +138,7 @@
 .sync-card__icon {
   width: 24px;  /* Figma drew 32; code uses the 24px icon size */
   height: 24px;
-  color: var(--icon-brand);
+  color: var(--icon-primary);
 }
 .sync-card__battery {
   color: var(--text-brand);

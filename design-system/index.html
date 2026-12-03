@@ -282,7 +282,7 @@
           <div class="ds-guide">
             <h4 class="ds-guide__label">Spec</h4>
             <ul>
-              <li>2px ring in <code>border/brand</code>, 2px from the element.</li>
+              <li>2px ring in <code>border/focus</code>, 2px from the element.</li>
               <li>Keyboard only (<code>:focus-visible</code>), so taps and clicks don't show it.</li>
             </ul>
             <h4 class="ds-guide__label">Usage</h4>
@@ -307,7 +307,7 @@
             <h4 class="ds-guide__label">Usage</h4>
             <ul>
               <li>24px: <code>.icon .icon-bell</code>. 16px: add <code>.icon-16</code>.</li>
-              <li>Icons take the text colour (<code>currentColor</code>); set it with an icon token, e.g. <code>--icon-brand</code>.</li>
+              <li>Icons take the text colour (<code>currentColor</code>); set it with an icon token, e.g. <code>--icon-primary</code>.</li>
             </ul>
             <h4 class="ds-guide__label">Accessibility</h4>
             <ul>
@@ -607,6 +607,11 @@ el.addEventListener('activitychange', (e) =&gt; console.log(e.detail.value));</c
             <ul>
               <li><code>.day</code>: not done. Add <code>.day--done</code> to tick it.</li>
               <li>Shown as a row of seven in exerciseDays.</li>
+            </ul>
+            <h5 class="ds-guide__label">Colours</h5>
+            <ul>
+              <li>Not done: <code>surface/primary</code> fill, <code>text/brand</code> letter.</li>
+              <li>Done: <code>surface/contrast</code> fill, <code>text/secondary</code> letter, <code>icon/secondary</code> tick.</li>
             </ul>
             <h5 class="ds-guide__label">Accessibility</h5>
             <ul>

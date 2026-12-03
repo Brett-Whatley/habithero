@@ -11,7 +11,7 @@
      <section class="confirmation" data-confirmation></section>
 
    Read from the screenshot (to confirm): ring 184 (same as habitPoints),
-   check ~56 in icon/brand, title heading/1, message body/medium,
+   check ~56 in icon/primary, title heading/1, message body/medium,
    streak heading/4 in capitals; gaps estimated. Animation timings are an
    estimate apart from the 1s delay. Reduced motion: no drawing or
    sliding, everything simply fades in.
@@ -33,7 +33,7 @@
   align-items: center;
 }
 .confirmation__ring { position: relative; }
-.confirmation__ring .ring__content { color: var(--icon-brand); }
+.confirmation__ring .ring__content { color: var(--icon-primary); }
 .confirmation__check { width: 56px; height: 56px; }
 .confirmation__title {
   margin-top: var(--space-40);

@@ -5,7 +5,7 @@
    ========================================================================== */
 .ring { position: relative; flex-shrink: 0; }
 .ring svg { display: block; }
-.ring__track { stroke: var(--surface-primary); }
+.ring__track { stroke: var(--surface-track); }
 .ring__arc   { stroke: url(#hh-ring-gradient); }
 .ring__core  { fill: var(--surface-primary); } /* dailyRings centre = the card colour, as in Figma */
 .ring__content {

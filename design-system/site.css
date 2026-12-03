@@ -93,7 +93,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
 .ds-nav__heading--3 .ds-nav__toggle { font-weight: var(--weight-medium); }
 .ds-nav__toggle .icon {
   flex-shrink: 0;
-  color: var(--icon-brand);
+  color: var(--icon-primary);
   transition: transform 200ms ease;
 }
 .ds-nav__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
@@ -168,7 +168,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--icon-brand);
+  background: var(--icon-primary);
 }
 .ds-guide ul.ds-legend { gap: var(--space-8); }
 @media (max-width: 640px) {

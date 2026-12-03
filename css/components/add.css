@@ -24,5 +24,5 @@
 .fab--secondary {
   background: var(--components-button-secondary);
   border: 2px solid currentColor; /* Figma: 2px, inside (border-box keeps it inside the 56px) */
-  color: var(--icon-brand);
+  color: var(--icon-primary);
 }

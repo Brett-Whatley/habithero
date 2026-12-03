@@ -21,4 +21,4 @@
   background: var(--surface-contrast);
   color: var(--text-secondary);
 }
-.day--done .icon { visibility: visible; }
+.day--done .icon { visibility: visible; color: var(--icon-secondary); }
