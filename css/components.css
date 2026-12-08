@@ -24,6 +24,7 @@
 @import url("components/progress-ring.css");
 @import url("components/day-toggle.css");
 @import url("components/metric-cards.css");
+@import url("components/streak-badge.css");
 
 /* Patterns */
 @import url("components/navigation-bar.css");

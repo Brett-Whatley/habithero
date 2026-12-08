@@ -77,6 +77,14 @@ window.HH = window.HH || {};
       </div>`;
   };
 
+  /** sessions ring (homepage B): 184px, 18px stroke, "done / goal" in the middle */
+  HH.sessionsRing = function (done, goal) {
+    return HH.ring({ size: 184, stroke: 18, progress: done / goal }) + `
+      <div class="ring__content" aria-hidden="true">
+        <span class="sessions-numbers">${done} / ${goal}</span>
+      </div>`;
+  };
+
   /** dailyRings: 68px, 7px stroke, card-coloured core, 20px icon in the middle */
   HH.dailyRing = function (icon, progress = 1) {
     return HH.ring({ size: 68, stroke: 7, progress, core: true }) + `

@@ -1,0 +1,29 @@
+/* ==========================================================================
+   streakBadge (code name; in Figma it's an unnamed frame on homepageB and
+   the confirmation screen, not yet a component).
+   Flame and "1-week streak" on a surface/primary pill. Only shown once a
+   streak exists.
+
+     <p class="streak-badge">
+       <span class="icon icon-20 icon-fire" aria-hidden="true"></span>
+       <span>1-week streak</span>
+     </p>
+
+   From Figma (homepageBcomplete): 12/8 padding, 4 gap, pill radius,
+   body/base in text/contrast, 20px flame. Flame colour read from the
+   screenshot as icon/primary.
+   ========================================================================== */
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--surface-primary);
+  color: var(--text-contrast);
+  font-size: var(--body-base-size);
+  line-height: var(--body-base-line);
+  font-weight: var(--weight-medium);
+}
+.streak-badge[hidden] { display: none; }
+.streak-badge .icon { color: var(--icon-primary); }

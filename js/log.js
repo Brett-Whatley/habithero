@@ -94,22 +94,32 @@ window.HH = window.HH || {};
     HH.goTo('home');
   });
 
-  /* Add saves the workout (demo rules, js/state.js): +250 Habit Points, today
-     (Sunday) ticked — a second workout on a ticked day leaves the pill as it
-     is but still adds points — and a weekly streak once the goal is met.
-     Then the confirmation plays. */
+  /* Add saves the workout (demo rules, js/state.js), then the confirmation
+     plays. Today (Sunday) is ticked; a second workout on a ticked day leaves
+     the pill as it is but still adds points.
+       A: +250 Habit Points; a weekly streak once the points goal is met.
+       B: +100 Habit Points; completing the sessions goal starts the streak
+          and adds the streak bonus, once per week. */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const draft = HH.state.getDraft() || {};
     const entry = { activity: draft.activity || 'run', source: draft.source, journal: draft.journal || '', tags: draft.tags || [] };
     form.querySelectorAll('[data-field]').forEach((el) => { entry[el.dataset.field] = el.value; });
 
-    const { pointsPerWorkout, weeklyGoalPoints } = HH.state.RULES;
+    const { HOME, RULES } = HH.state;
     const today = HH.state.DEMO_WEEK.todayIndex;
     HH.state.update((s) => {
-      s.points += pointsPerWorkout;
+      s.points += RULES.pointsPerWorkout;
       if (!s.doneDays.includes(today)) s.doneDays = [...s.doneDays, today].sort();
-      if (s.points >= weeklyGoalPoints && s.streakWeeks === 0) s.streakWeeks = 1;
+      let bonus = 0;
+      if (HOME === 'a') {
+        if (s.points >= RULES.weeklyGoalPoints && s.streakWeeks === 0) s.streakWeeks = 1;
+      } else if (s.doneDays.length >= RULES.weeklyGoalSessions && s.streakWeeks === 0) {
+        s.streakWeeks = 1;
+        bonus = HH.state.streakBonus(s.streakWeeks);
+        s.points += bonus;
+      }
+      s.lastEarned = { workout: RULES.pointsPerWorkout, bonus };
       s.activities = [...s.activities, entry];
     });
     HH.timer.reset();

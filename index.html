@@ -43,25 +43,34 @@
          ================================================================ -->
     <section class="screen screen--home" data-screen="home" aria-labelledby="home-title">
 
+      <!-- B: bell, Habit Points balance, title below. A: logo, title, bell. -->
       <header class="home-header">
-        <div class="home-header__row">
-          <img class="home-header__logo" src="assets/Logo.svg" width="40" height="40" alt="">
-          <h1 class="home-header__title heading-1" id="home-title" tabindex="-1">HabitHero</h1>
-          <button type="button" class="icon-button" aria-label="Notifications">
-            <span class="icon icon-bell" aria-hidden="true"></span>
-          </button>
-        </div>
+        <img class="home-header__logo" src="assets/Logo.svg" width="40" height="40" alt="">
+        <h1 class="home-header__title heading-1" id="home-title" tabindex="-1">HabitHero</h1>
+        <button type="button" class="icon-button home-header__bell" aria-label="Notifications">
+          <span class="icon icon-bell" aria-hidden="true"></span>
+        </button>
+        <p class="points-balance">
+          <span data-points-balance></span><span class="visually-hidden"> Habit Points</span>
+          <img class="points-balance__logo" src="assets/Logo.svg" width="32" height="32" alt="">
+        </p>
       </header>
 
       <div class="home-content">
 
         <section class="home-points" aria-labelledby="points-title">
           <div class="ring" data-ring="points" role="img"></div>
-          <h2 class="home-points__title heading-3" id="points-title">Habit Points</h2>
+          <div class="home-points__label">
+            <h2 class="home-points__title heading-3" id="points-title" data-points-title></h2>
+            <p class="streak-badge" data-streak-badge hidden>
+              <span class="icon icon-20 icon-fire" aria-hidden="true"></span>
+              <span data-streak-text></span>
+            </p>
+          </div>
         </section>
 
         <section class="home-week" aria-labelledby="week-title">
-          <h2 class="home-week__title heading-4" id="week-title">This week</h2>
+          <h2 class="home-week__title heading-4" id="week-title" data-week-title></h2>
           <ol class="week-days" data-week-days></ol>
         </section>
 

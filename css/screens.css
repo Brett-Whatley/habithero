@@ -16,7 +16,7 @@
 }
 .home-content::-webkit-scrollbar { display: none; }
 
-/* Habit Points */
+/* Progress ring: Habit Points (A) or Weekly progress (B) */
 .home-points {
   display: flex;
   flex-direction: column;
@@ -24,9 +24,15 @@
   gap: var(--space-20);
   padding: var(--space-16) 0;
 }
+.home-points__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16); /* Figma homepageB: "Weekly progress" → streak badge */
+}
 .home-points__title { color: var(--text-primary); }
 
-/* This week */
+/* This week (A) / Exercise days (B), Today */
 .home-week,
 .home-today {
   display: flex;

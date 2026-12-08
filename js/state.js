@@ -1,8 +1,8 @@
 /* ==========================================================================
    State — what the prototype remembers.
 
-   Saved (localStorage): Habit Points, the week's done days, the streak and
-   logged activities. Survives a page reload.
+   Saved (localStorage, one store per homepage version): Habit Points, the
+   week's done days, the streak and logged activities. Survives a page reload.
    Draft (memory only): the recording in progress and the unsaved log form.
    Thrown away on reload or Discard.
    ========================================================================== */
@@ -10,15 +10,29 @@
 window.HH = window.HH || {};
 
 HH.state = (function () {
-  const STORAGE_KEY = 'habithero-prototype';
-  const VERSION = 1;
+  // Two homepage versions, for comparing them with testers:
+  //   B (default): the ring counts sessions (3 / 4); Habit Points are a
+  //     separate balance that keeps growing, with a streak bonus.
+  //   A (?home=a): the original, where the ring shows weekly Habit Points.
+  const HOME = new URLSearchParams(location.search).get('home') === 'a' ? 'a' : 'b';
+  document.documentElement.dataset.home = HOME;
+
+  const STORAGE_KEY = `habithero-prototype-${HOME}`;
+  const VERSION = 2;
 
   // Demo rules
-  const RULES = {
-    pointsPerWorkout: 250,
-    weeklyGoalSessions: 4,
-    weeklyGoalPoints: 1000,
-  };
+  const RULES = HOME === 'a'
+    ? { pointsPerWorkout: 250, weeklyGoalSessions: 4, weeklyGoalPoints: 1000 }
+    : { pointsPerWorkout: 100, weeklyGoalSessions: 4 };
+
+  /** B only: the bonus for completing the weekly goal, by streak length.
+      The same for every goal size: it rewards consistency, not volume. */
+  function streakBonus(streakWeeks) {
+    if (HOME === 'a' || streakWeeks < 1) return 0;
+    if (streakWeeks <= 2) return 50;
+    if (streakWeeks <= 4) return 75;
+    return 100; // cap: never worth more than a workout
+  }
 
   // Fixed demo week, matching Figma: "Today" is always Sunday 9th Sept.
   // doneDays and todayIndex use 0 = Monday … 6 = Sunday.
@@ -27,15 +41,18 @@ HH.state = (function () {
     todayLabel: 'Sun, 9th Sept',
   };
 
-  // Starting point: Mon, Wed, Fri done (3 of 4 sessions, 750 points).
+  // Starting point: Mon, Wed, Fri done (3 of 4 sessions).
   // The workout logged in the flow ticks Sunday, completes the weekly goal
-  // and starts a streak — ending on the Figma homepage (M W F S, 1,000).
+  // and starts a streak.
+  //   A: 750 → 1,000 Habit Points.
+  //   B: 300 → 450 (+100 workout, +50 streak bonus).
   function defaults() {
     return {
       version: VERSION,
-      points: 750,
+      points: HOME === 'a' ? 750 : 300,
       doneDays: [0, 2, 4],
       streakWeeks: 0,
+      lastEarned: null, // B: what the latest workout earned, for the confirmation
       activities: [],
     };
   }
@@ -64,12 +81,14 @@ HH.state = (function () {
   }
 
   return {
+    HOME,
     RULES,
     DEMO_WEEK,
+    streakBonus,
 
     get() { return saved; },
 
-    /** Change saved state: HH.state.update(s => { s.points += 250; }) */
+    /** Change saved state: HH.state.update(s => { s.points += 100; }) */
     update(change) {
       change(saved);
       persist();

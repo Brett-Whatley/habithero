@@ -835,24 +835,37 @@ el.addEventListener('activitychange', (e) =&gt; console.log(e.detail.value));</c
         <article class="ds-component" id="c-home-header">
           <div class="ds-component__head"><h4 class="heading-4">headers / homeHeader</h4><span class="ds-status ds-status--built">Built</span></div>
           <p class="ds-meta"><code>.home-header</code> · <code>css/components/headers.css</code></p>
-          <p class="ds-lead">The home screen header: logo, app name and notifications.</p>
+          <p class="ds-lead">The home screen header: notifications, the Habit Points balance and the app name.</p>
           <div class="ds-guide">
             <h5 class="ds-guide__label">Usage</h5>
             <ul>
               <li>Home screen only; other screens use headers / header.</li>
               <li>Top padding leaves room for the phone's status bar; don't draw one.</li>
+              <li>The balance is a display, not a button. Screen readers hear "450 Habit Points".</li>
+            </ul>
+            <h5 class="ds-guide__label">Variants</h5>
+            <ul>
+              <li><strong>Balance</strong> (default): bell and balance in one row, app name centred below.</li>
+              <li><strong>Logo</strong>: the original one-row header with logo, app name and bell, inside <code>[data-home="a"]</code>.</li>
             </ul>
           </div>
           <div class="ds-specimens">
             <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" style="padding-bottom:var(--space-24)">
               <header class="home-header">
-                <div class="home-header__row">
-                  <img class="home-header__logo" src="../assets/Logo.svg" width="40" height="40" alt="">
-                  <p class="home-header__title heading-1">HabitHero</p>
-                  <button type="button" class="icon-button" aria-label="Notifications"><span class="icon icon-bell" aria-hidden="true"></span></button>
-                </div>
+                <img class="home-header__logo" src="../assets/Logo.svg" width="40" height="40" alt="">
+                <p class="home-header__title heading-1">HabitHero</p>
+                <button type="button" class="icon-button home-header__bell" aria-label="Notifications"><span class="icon icon-bell" aria-hidden="true"></span></button>
+                <p class="points-balance">450<span class="visually-hidden"> Habit Points</span><img class="points-balance__logo" src="../assets/Logo.svg" width="32" height="32" alt=""></p>
               </header>
-            </div><figcaption>homeHeader</figcaption></figure>
+            </div><figcaption>homeHeader, Balance</figcaption></figure>
+            <figure class="ds-specimen"><div class="ds-stage ds-stage--phone" data-home="a" style="padding-bottom:var(--space-24)">
+              <header class="home-header">
+                <img class="home-header__logo" src="../assets/Logo.svg" width="40" height="40" alt="">
+                <p class="home-header__title heading-1">HabitHero</p>
+                <button type="button" class="icon-button home-header__bell" aria-label="Notifications"><span class="icon icon-bell" aria-hidden="true"></span></button>
+                <p class="points-balance">750<span class="visually-hidden"> Habit Points</span><img class="points-balance__logo" src="../assets/Logo.svg" width="32" height="32" alt=""></p>
+              </header>
+            </div><figcaption>homeHeader, Logo</figcaption></figure>
           </div>
         </article>
 

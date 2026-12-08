@@ -46,6 +46,19 @@
   font-weight: var(--weight-medium);
 }
 
+/* Homepage B (Figma: confirmationFinalLight, 2026-12-08): Habit Points earned
+   in heading/4, text/brand, then the streak badge 16 above the day pills.
+   Read from a screenshot; gaps estimated. */
+.confirmation__earned { color: var(--text-brand); }
+.confirmation__badge { margin-bottom: var(--space-16); }
+/* With the badge, the badge and pills sit 40 below the message and the
+   space opens up above Continue instead (Figma: confirmationFinalLight). */
+.confirmation__bottom:has(.confirmation__badge) {
+  flex: 1;
+  margin-top: var(--space-40);
+}
+.confirmation__bottom:has(.confirmation__badge) .button { margin-top: auto; }
+
 .confirmation__bottom {
   display: flex;
   flex-direction: column;

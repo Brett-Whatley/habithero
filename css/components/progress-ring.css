@@ -36,5 +36,15 @@
   background: currentColor;
 }
 
+/* sessions ring (homepage B): "3 / 4" in number/small, text/brand */
+.sessions-numbers {
+  font-family: var(--font-body);
+  font-size: var(--number-small-size);
+  line-height: 60px; /* Figma number/small: 40/60 */
+  font-weight: var(--weight-semibold);
+  color: var(--text-brand);
+  white-space: nowrap;
+}
+
 /* dailyRings: icon in the middle */
 .ring--daily .ring__content { color: var(--icon-contrast); }
